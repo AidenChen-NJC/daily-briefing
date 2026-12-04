@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Daily Dose of News — 2026-12-04</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:           #fafaf8;
+      --surface:      #ffffff;
+      --ink:          #111111;
+      --ink-body:     #2a2a2a;
+      --ink-muted:    #6b6b6b;
+      --ink-faint:    #a0a0a0;
+      --rule:         #e0e0e0;
+      --rule-light:   #eeeeee;
+      --accent:       #c4841d;
+      --accent-soft:  #f5ead6;
+      --accent-text:  #8a5c10;
+      --insight-bg:   #f7f5f0;
+      --insight-rule: #c4841d;
+      --thought-bg:   #f0f4f8;
+      --thought-accent: #4a6fa5;
+      --thought-text: #2c3e5a;
+      --tag-ai:       #1a7a4c;
+      --tag-ai-bg:    #e6f4ed;
+      --tag-web3:     #4a5ba8;
+      --tag-web3-bg:  #e8eaf6;
+      --tag-vc:       #a84a4a;
+      --tag-vc-bg:    #f6e8e8;
+      --signal-bg:    #fffbf0;
+      --signal-border:#e8c862;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:           #0e0e0c;
+        --surface:      #1a1a18;
+        --ink:          #ececec;
+        --ink-body:     #c8c8c0;
+        --ink-muted:    #808078;
+        --ink-faint:    #505050;
+        --rule:         #2a2a28;
+        --rule-light:   #1f1f1d;
+        --accent:       #d4a03a;
+        --accent-soft:  #2a2418;
+        --accent-text:  #d4a03a;
+        --insight-bg:   #16150f;
+        --insight-rule: #d4a03a;
+        --thought-bg:   #12161c;
+        --thought-accent: #6a8ec8;
+        --thought-text: #8aaccf;
+        --tag-ai:       #5cb88a;
+        --tag-ai-bg:    #14241c;
+        --tag-web3:     #7a8ad8;
+        --tag-web3-bg:  #181a28;
+        --tag-vc:       #d87a7a;
+        --tag-vc-bg:    #281818;
+        --signal-bg:    #1c1a10;
+        --signal-border:#8a7530;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 2px; width: 0%;
+      background: var(--accent);
+      z-index: 100;
+      transition: width .08s linear;
+    }
+
+    #back-top {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 40px; height: 40px;
+      background: var(--ink);
+      border: none; border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .2s;
+      color: var(--bg);
+      font-size: 16px; font-weight: 500;
+      z-index: 99;
+      box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    }
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { transform: translateY(-2px); }
+
+    .header {
+      padding: 72px 0 48px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 48px;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .header-date {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .header-count {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .header h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .header-lede {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.85;
+      max-width: 600px;
+    }
+
+    .toc {
+      margin-bottom: 56px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .toc-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 16px;
+    }
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+    .toc-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toc-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .toc-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .toc-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .toc-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .toc-list a {
+      font-size: 13px;
+      color: var(--ink-body);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color .15s;
+    }
+    .toc-list a:hover { color: var(--accent); }
+
+    .section-block { margin-bottom: 72px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .section-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-faint);
+      letter-spacing: .04em;
+    }
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .section-count {
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: .06em;
+    }
+
+    .article {
+      margin-bottom: 56px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--rule-light);
+      scroll-margin-top: 24px;
+    }
+    .article:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .article-source {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .article-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .article-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .article-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .article-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .article h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(20px, 3.5vw, 24px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      letter-spacing: -.01em;
+      margin-bottom: 20px;
+    }
+
+    .key-signal {
+      background: var(--signal-bg);
+      border: 1px solid var(--signal-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .key-signal-icon {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      background: var(--signal-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      margin-top: 1px;
+    }
+    .key-signal-text {
+      font-size: 13px;
+      color: var(--accent-text);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .context-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+    .factual-context {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14px;
+      color: var(--ink-body);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .insight {
+      background: var(--insight-bg);
+      border-left: 3px solid var(--insight-rule);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border-radius: 0 6px 6px 0;
+    }
+    .insight-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 12px;
+    }
+    .insight-text {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.95;
+    }
+
+    .thought {
+      background: var(--thought-bg);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+    .thought-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--thought-accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .thought-label::before {
+      content: '';
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid var(--thought-accent);
+      border-radius: 50%;
+      opacity: .5;
+    }
+    .thought ol {
+      list-style: none;
+      counter-reset: q;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .thought ol li {
+      font-size: 13.5px;
+      color: var(--thought-text);
+      line-height: 1.75;
+      padding-left: 28px;
+      position: relative;
+      counter-increment: q;
+    }
+    .thought ol li::before {
+      content: counter(q);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px; height: 20px;
+      background: var(--thought-accent);
+      color: var(--thought-bg);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      opacity: .3;
+      line-height: 1;
+    }
+
+    /* Note: Floating podcast player CSS/HTML/JS is injected post-render by
+       src/publish/web.py at publish time (only for the date being published).
+       Do NOT add player markup here — it would override the per-day inject and
+       leak into archive pages where no mp3 exists. */
+
+    .footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-brand {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-faint);
+    }
+    .footer-date {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0 20px 80px; }
+      .header { padding: 48px 0 32px; }
+      .toc-list { grid-template-columns: 1fr; }
+      .insight { padding: 20px 20px; }
+      .thought { padding: 16px 18px; }
+      #back-top { bottom: 20px; right: 20px; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YE6NJ2QJ63"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YE6NJ2QJ63');
+  </script>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button id="back-top" aria-label="回到頂端" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<header class="header">
+  <div class="header-meta">
+    <span class="header-date">2026 年 12 月 4 日　星期五</span>
+    <span class="header-count">6 篇</span>
+  </div>
+  <h1>沒人說清楚的那條曲線</h1>
+  <p class="header-lede">一份沒點名任何演算法的通告，讓整個市場開始懷疑腳下那條橢圓曲線。而在密碼學之外，今天每一則故事都有同一個破口：表面上的保護，擋的往往不是真正會咬人的那一處。</p>
+</header>
+
+<nav class="toc" aria-label="文章目錄">
+  <div class="toc-label">Today's Agenda</div>
+  <ol class="toc-list">
+    <li><span class="toc-tag ai">AI</span><a href="#ai-nsa-pqc">NSA 的後量子警報，該先搶修的是憑證</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-strategy">Strategy 在保的是融資管道</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-coinbase-code-red">Coinbase 的 Code Red 保護不了鏈上比特幣</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-cftc-prediction-markets">CFTC 會咬人的是獎勵審批</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-cognition">Cognition 估值翻三倍，喊價的是老股東</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-tesla-spacex">Tesla 特別委員會沒有說「不」的籌碼</a></li>
+  </ol>
+</nav>
+
+<!-- AI · 科技 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">AI &middot; 科技</span>
+    <span class="section-rule"></span>
+    <span class="section-count">1 篇</span>
+  </div>
+
+  <article class="article" id="ai-nsa-pqc">
+    <div class="article-meta">
+      <span class="article-source">Pantera Capital · CNBC · The Register · Filippo Valsorda</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>NSA 的後量子警報，該先搶修的是憑證不是加密</h3>
+    <div class="key-signal">
+      <span class="key-signal-icon">!</span>
+      <span class="key-signal-text">美國政府第一次用 AI 而不是量子電腦當理由要求換密碼，今天其他四張卡都是這份通告的餘震。</span>
+    </div>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">NSA（美國國家安全局）12 月 2 日發布通告，要求國安系統立即轉向後量子密碼（post-quantum cryptography，設計來抵抗量子電腦與新型攻擊的加密演算法），理由是前沿 AI 公司私下向政府揭露的密碼學發現，但通告沒有說哪些演算法受影響。Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 共 8 家聯署支持，Cloudflare 把全面後量子化的目標從 2029 年提前到 2027 年。同一天 NSA、CISA 與白宮網路總監辦公室的聯合聲明卻說近期 AI 進展「不構成立即且廣泛的威脅」。密碼學家 Filippo Valsorda 從通告的排除清單推斷，P-256、X25519、Ed25519 這類橢圓曲線（ECC，目前網路與區塊鏈最常用的公鑰密碼）可能被削弱，攻擊可能是古典而非量子的。他建議根憑證改用 RSA-3072 或 P-384，TLS 改用 X25519MLKEM768 混合金鑰交換（同時用傳統與後量子演算法協商金鑰，只要其中一個沒被破就安全）。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究指向一個結論：大家在談的混合金鑰交換只補了一半，真正的破口在認證層。TLS 1.3 的握手靠伺服器簽章防止竄改，如果 P-256 簽章本身被古典攻擊削弱，攻擊者就能偽造憑證當中間人，加密再強也擋不住，這正是 Valsorda 先叫大家換根憑證的原因。這仍是 NSA 未證實的推論（信心中等），但若成立，被迫進入換硬體、重簽憑證週期的受益者會是 DigiCert、Entrust、Thales、Keyfactor 這類憑證與 HSM 供應商，而不是把後量子當免費功能送的那 8 家聯署公司。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>8 家聯署公司裡，哪幾家早就在賣後量子遷移的產品？它們的「強烈支持」是公共安全立場，還是在替自己創造一個強制採購週期？</li>
+        <li>如果被削弱的真的是橢圓曲線，Ethereum 的 secp256k1 簽章綁在共識層，要在不凍結鏈的前提下換掉它，工程上到底怎麼做？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- Web3 · Crypto -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">Web3 &middot; Crypto</span>
+    <span class="section-rule"></span>
+    <span class="section-count">3 篇</span>
+  </div>
+
+  <article class="article" id="web3-strategy">
+    <div class="article-meta">
+      <span class="article-source">CNBC · The Block · CoinDesk · Decrypt</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Strategy 不會被強制賣幣，它在保的是融資管道</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">比特幣 12 月 3 日盤中跌到 $50,910，是 2024 年 8 月以來最低，之後回到約 $54,000。它觸及已實現價格（realized price，所有在鏈比特幣最後一次移動時的平均價格，近似全市場的平均成本），這是 2023 年 3 月以來第一次。24 小時清算（槓桿部位保證金不足被強制平倉）約 $1.8B 到 $2B，以多單為主。Strategy（Michael Saylor 主導、靠發債與發股買比特幣的上市公司）股價跌 15% 到 17%，比特幣已低於它的平均買入成本約 31%，而它上週才花 $227.1M 買回自家優先股 STRC。同一週，市場預期聯準會 12 月 8 日到 9 日升息一碼（0.25 個百分點），機率約 95%。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究顯示，依 2025 年已知的資本結構，Strategy 的可轉債是無擔保的零息或低息債，沒有「比特幣跌到某價位就強制賣幣」的條款，所以「再跌就被迫清算」的劇本並不存在。它的真正壓力點是現金流：優先股股息靠增發普通股支付，一旦股價跌到 mNAV（公司市值除以持幣價值）低於 1，每增發一股都在稀釋每股含幣量。買回 STRC 是因為這檔浮動利率優先股跌破面值就代表融資通道失靈，它護的是管道不是股價，不過 2026 年新增的債務條款與現金儲備未經核對，信心中等。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>市場把崩跌算在 NSA 頭上，但同一週升息機率是 95%。Founders Fund、a16z 這些同時重倉加密和 AI 的基金，這週是在恐慌加倉，還是在悄悄減持？</li>
+        <li>這 $2B 清算裡，真正恐慌的是散戶，還是做市商在砍 delta？兩種情況下，反彈之後的買盤會長得完全不一樣。</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-coinbase-code-red">
+    <div class="article-meta">
+      <span class="article-source">Decrypt · CoinDesk · crypto.news</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Coinbase 的 Code Red 保護不了任何一枚鏈上比特幣</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Coinbase（美國最大的加密交易所）執行長 Brian Armstrong 12 月 3 日宣布全公司 Code Red，後量子安全列為第一優先，安全團隊到年底前可要求其他部門暫停手上工作支援。Coinbase 今年 1 月成立量子顧問委員會，7 月開始建置抗量子的託管（custody，替客戶保管私鑰）基礎設施，據加密媒體報導，核心專案是把金鑰管理系統（KMS）升級為 PQ-CoreKMS，目標一年內完成。比特幣網路本身的簽章規則需要全社群協調修改，Bitcoin Core 開發者承諾 2027 年 1 月底前才提出後量子簽章提案。同一天，四個中本聰時期錢包在沉睡近 17 年後各移動 50 BTC。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究給出一個信心高的結論：Code Red 改變不了任何一枚比特幣的鏈上安全，因為連 Coinbase 自己託管的幣，在鏈上也鎖在 secp256k1 金鑰之下，驗證規則在協議層，沒有託管商能單方面改。PQ-CoreKMS 保護的只是內部金鑰的生成與簽署流程，對公鑰已經曝光的地址，它的保護等於零。所以比特幣的量子風險完全卡在協議治理上，而那裡最難解的是約 170 萬枚躺在早期 P2PK 地址（公鑰直接寫在鏈上的最早期格式）、很多已丟失私鑰的幣，2027 年要吵的是「要不要凍結它們」，不是技術怎麼做。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>量子委員會成立快一年、7 月就動工了，Armstrong 偏偏現在才喊 Code Red，是因為客戶真的在把幣搬走，還是因為股價跌 10% 需要一個故事？</li>
+        <li>Fireblocks、BitGo、Anchorage 誰先完成後量子託管，誰就可能搶走機構客戶的遷移窗口。Coinbase 的機構合約有鎖定期嗎，還是對手先上線就能挖人？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-cftc-prediction-markets">
+    <div class="article-meta">
+      <span class="article-source">CoinDesk · CNN（經 ABC17） · Covers</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>CFTC 的全額保證金是空包彈，會咬人的是獎勵審批</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">CFTC（美國商品期貨交易委員會）12 月 3 日提出預測市場（讓用戶買賣「某事件會不會發生」合約的平台）的散戶保護規則草案，適用 Kalshi、Polymarket、Crypto.com 等平台內嵌的衍生品清算機構（DCO，負責交易後結算與保管保證金的機構），公眾意見期 60 天。直接清算的客戶必須全額保證金交易（fully collateralized，不能用槓桿），並掛在期貨商或介紹經紀商之下做反洗錢與身分驗證。獎勵方案須事先經 CFTC 核准，不得使用「零風險」等行銷用語。背景是近 20 個州正在跟 Kalshi、Polymarket、Crypto.com 及 CFTC 本身打官司，主張平台不能繞過州賭博法。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究修正了一個前提：Kalshi 和 Polymarket 的二元事件合約本來就是全額抵押，每份合約最大損失就是買價，做市商的資本效率來自 YES 加 NO 等於 $1 的對沖拆合，不是槓桿。所以全額保證金看起來是收緊，實際上只封住了一條還沒人走的槓桿路，對現有訂單簿深度影響不大。真正會痛的是「獎勵方案須事先核准」，如果它涵蓋 Polymarket 的流動性獎勵，做市商收益會被直接砍掉，但這要看草案全文才能確認（信心中等）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果近 20 個州打贏官司，Kalshi 估值裡「一張聯邦牌照通吃全美」的前提就作廢了，到時候哪些基金的 LP 要先減記？</li>
+        <li>Kalshi 的用戶到底是從 Google 廣告來的，還是從嵌在媒體裡的選舉小工具來的？州檢察長會先封掉哪一條？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- VC · 投資動態 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">VC &middot; 投資動態</span>
+    <span class="section-rule"></span>
+    <span class="section-count">2 篇</span>
+  </div>
+
+  <article class="article" id="vc-cognition">
+    <div class="article-meta">
+      <span class="article-source">TechCrunch · Cognition 官方部落格 · The Next Web</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>Cognition 估值翻三倍，喊價的幾乎都是老股東自己</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Cognition 是 AI 程式代理 Devin 的開發商（coding agent，能自己寫程式並提交 pull request 的 AI），12 月 3 日以 $78B 投後估值（post-money，含本輪資金的公司估值）募得逾 $3B，由 Founders Fund、General Catalyst、Lightspeed、Khosla Ventures、Avenir 領投。這是它 2026 年第三輪，5 月估值 $26B，9 月 $48B。公司自報年化營收（run rate，把最近一段期間的營收換算成一整年）從 9 月近 $900M 成長到逾 $1.4B，估值約為年化營收的 56 倍。這些營收數字都未經審計。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究指出，從 $26B 到 $78B 的三倍帳面增值，定價者幾乎都是連續加碼的既有投資人，等於用新一輪的價格替自己的舊持股重新標價。除非本輪附帶讓員工或早期股東套現的次級交易（secondary，買舊股而非新發股），這些基金帶給 LP 的 DPI（已實際分配回出資人的現金除以投入資本）仍然是零。名單上唯一可能扮演外部定價錨的是 Avenir，本輪是否含次級交易沒有揭露，信心中等。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>$1.4B 的 run rate 是用哪幾個月換算的？如果只是最近一個月乘以 12，Founders Fund 和 Lightspeed 買到的是穩定需求，還是一次季底衝刺？</li>
+        <li>客戶採購時真正在比的是「每合併一個 PR 要花多少錢」。在這個帳上，Devin 贏得過 Cursor 和 Amazon 嗎？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="vc-tesla-spacex">
+    <div class="article-meta">
+      <span class="article-source">CNBC · Bloomberg · Fortune · Reuters</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>Tesla 的特別委員會沒有說「不」的籌碼</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Tesla 董事會主席 Robyn Denholm 12 月 3 日在股東會上表示，與 SpaceX 的合併談判有進展，但「尚未達成協議，也無法保證會達成」，盤後股價變動不大。市場估合併後公司約 $3.4T 到 $3.8T，Tesla 股價自 Musk 證實談判以來已漲約 14%。交易規劃為全股票合併（all-stock，用股票換股票，不付現金），須獲 Tesla 流通股過半數同意，由特別委員會（排除利益衝突董事、代表其他股東談判的小組）主導。Musk 持有 Tesla 近五分之一股權，並握有 SpaceX 投票控制權。他說自己已迴避談判，但 SpaceX 表示交易需要他同意。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究點出投票門檻的漏洞：交易只要求流通股過半數同意，沒有「少數股東多數決」（排除利害關係人後另外表決），Musk 手上近 20% 的票照樣算數，他只需要再拉到約 30%。加上 Tesla 2024 年已遷冊德州，當地法律限制股東訴訟，委員會被告的風險遠低於在德拉瓦州。結果是這個委員會手上沒有說「不」的籌碼，真正替小股東把關的只剩機構法人的投票，不過委員會的實際授權範圍沒有公開，信心中等。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Tesla 漲了 14%，但有任何車隊、能源或 FSD 授權客戶因為合併預期而加速簽約嗎？還是這段漲幅純粹是散戶在交易一個事件？</li>
+        <li>合併後最該怕的是 Starlink 和 Tesla Energy 綁在一起賣，還是整合期讓兩邊的企業銷售一起停擺十八個月？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<footer class="footer">
+  <span class="footer-brand">Your Daily Dose of News</span>
+  <span class="footer-date">2026-12-04</span>
+</footer>
+
+<!-- Note: podcast player HTML is injected post-render by src/publish/web.py.
+     Do NOT include player markup here — it would leak into archive pages
+     where no podcast.mp3 exists for that date. -->
+
+<script>
+  const bar = document.getElementById('progress-bar');
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    btn.classList.toggle('visible', window.scrollY > 300);
+  }, { passive: true });
+  // Note: podcast player JS is injected post-render by src/publish/web.py
+  // for the date being published. Do NOT add it here.
+</script>
+</body>
+</html>
