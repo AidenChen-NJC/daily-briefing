@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Daily Dose of News — 2026-12-07</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg:           #fafaf8;
+  --surface:      #ffffff;
+  --ink:          #111111;
+  --ink-body:     #2a2a2a;
+  --ink-muted:    #6b6b6b;
+  --ink-faint:    #a0a0a0;
+  --rule:         #e0e0e0;
+  --rule-light:   #eeeeee;
+  --accent:       #c4841d;
+  --accent-soft:  #f5ead6;
+  --accent-text:  #8a5c10;
+  --insight-bg:   #f7f5f0;
+  --insight-rule: #c4841d;
+  --thought-bg:   #f0f4f8;
+  --thought-accent: #4a6fa5;
+  --thought-text: #2c3e5a;
+  --tag-ai:       #1a7a4c;
+  --tag-ai-bg:    #e6f4ed;
+  --tag-web3:     #4a5ba8;
+  --tag-web3-bg:  #e8eaf6;
+  --tag-vc:       #a84a4a;
+  --tag-vc-bg:    #f6e8e8;
+  --signal-bg:    #fffbf0;
+  --signal-border:#e8c862;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:           #0e0e0c;
+    --surface:      #1a1a18;
+    --ink:          #ececec;
+    --ink-body:     #c8c8c0;
+    --ink-muted:    #808078;
+    --ink-faint:    #505050;
+    --rule:         #2a2a28;
+    --rule-light:   #1f1f1d;
+    --accent:       #d4a03a;
+    --accent-soft:  #2a2418;
+    --accent-text:  #d4a03a;
+    --insight-bg:   #16150f;
+    --insight-rule: #d4a03a;
+    --thought-bg:   #12161c;
+    --thought-accent: #6a8ec8;
+    --thought-text: #8aaccf;
+    --tag-ai:       #5cb88a;
+    --tag-ai-bg:    #14241c;
+    --tag-web3:     #7a8ad8;
+    --tag-web3-bg:  #181a28;
+    --tag-vc:       #d87a7a;
+    --tag-vc-bg:    #281818;
+    --signal-bg:    #1c1a10;
+    --signal-border:#8a7530;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 32px 120px;
+  font-family: 'Noto Sans TC', -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#progress-bar {
+  position: fixed; top: 0; left: 0;
+  height: 2px; width: 0%;
+  background: var(--accent);
+  z-index: 100;
+  transition: width .08s linear;
+}
+
+#back-top {
+  position: fixed; bottom: 32px; right: 32px;
+  width: 40px; height: 40px;
+  background: var(--ink);
+  border: none; border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .2s;
+  color: var(--bg);
+  font-size: 16px; font-weight: 500;
+  z-index: 99;
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+}
+#back-top.visible { opacity: 1; pointer-events: auto; }
+#back-top:hover { transform: translateY(-2px); }
+
+.header {
+  padding: 72px 0 48px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 48px;
+}
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.header-date {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.header-count {
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.header h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+}
+.header-lede {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.85;
+  max-width: 600px;
+}
+
+.toc {
+  margin-bottom: 56px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.toc-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 16px;
+}
+.toc-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+.toc-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toc-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.toc-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+.toc-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+.toc-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+.toc-list a {
+  font-size: 13px;
+  color: var(--ink-body);
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color .15s;
+}
+.toc-list a:hover { color: var(--accent); }
+
+.section-block { margin-bottom: 72px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.section-label {
+  font-family: 'Libre Bodoni', serif;
+  font-size: 13px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-faint);
+  letter-spacing: .04em;
+}
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.section-count {
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: .06em;
+}
+
+.article {
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--rule-light);
+  scroll-margin-top: 24px;
+}
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.article-source {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.article-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+.article-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+.article-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+.article-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+.article h3 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(20px, 3.5vw, 24px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  margin-bottom: 20px;
+}
+
+.key-signal {
+  background: var(--signal-bg);
+  border: 1px solid var(--signal-border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.key-signal-icon {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  background: var(--signal-border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  margin-top: 1px;
+}
+.key-signal-text {
+  font-size: 13px;
+  color: var(--accent-text);
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+.context-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+.factual-context {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 14px;
+  color: var(--ink-body);
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.insight {
+  background: var(--insight-bg);
+  border-left: 3px solid var(--insight-rule);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  border-radius: 0 6px 6px 0;
+}
+.insight-label {
+  font-family: 'Libre Bodoni', serif;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: .04em;
+  margin-bottom: 12px;
+}
+.insight-text {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.95;
+}
+
+.thought {
+  background: var(--thought-bg);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+.thought-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--thought-accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.thought-label::before {
+  content: '';
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid var(--thought-accent);
+  border-radius: 50%;
+  opacity: .5;
+}
+.thought ol {
+  list-style: none;
+  counter-reset: q;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.thought ol li {
+  font-size: 13.5px;
+  color: var(--thought-text);
+  line-height: 1.75;
+  padding-left: 28px;
+  position: relative;
+  counter-increment: q;
+}
+.thought ol li::before {
+  content: counter(q);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px; height: 20px;
+  background: var(--thought-accent);
+  color: var(--thought-bg);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  opacity: .3;
+  line-height: 1;
+}
+
+/* Note: Floating podcast player CSS/HTML/JS is injected post-render by
+   src/publish/web.py at publish time (only for the date being published).
+   Do NOT add player markup here — it would override the per-day inject and
+   leak into archive pages where no mp3 exists. */
+
+.footer {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-brand {
+  font-family: 'Libre Bodoni', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+.footer-date {
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 600px) {
+  body { padding: 0 20px 80px; }
+  .header { padding: 48px 0 32px; }
+  .toc-list { grid-template-columns: 1fr; }
+  .insight { padding: 20px 20px; }
+  .thought { padding: 16px 18px; }
+  #back-top { bottom: 20px; right: 20px; }
+}
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YE6NJ2QJ63"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YE6NJ2QJ63');
+  </script>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button id="back-top" aria-label="回到頂端" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<header class="header">
+  <div class="header-meta">
+    <span class="header-date">2026 年 12 月 7 日　星期一</span>
+    <span class="header-count">6 篇</span>
+  </div>
+  <h1>恐慌退了，裂縫還在</h1>
+  <p class="header-lede">價格反彈了，但讓市場崩跌的那道密碼學裂縫，還沒有人補上。從 NSA、以太坊到 Metaplanet，每個人都在用自己的方式避險，而避險的代價，正悄悄落到別人身上。</p>
+</header>
+
+<nav class="toc" aria-label="文章目錄">
+  <div class="toc-label">Today's Agenda</div>
+  <ol class="toc-list">
+    <li><span class="toc-tag ai">AI</span><a href="#ai-nsa-crypto-research">NSA 管 AI 密碼學研究，只綁住美國閉源模型客戶</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-openai-subscription-gap">OpenAI 廣告灌水是小事，訂閱落後兩成才壓估值</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-btc-exposed-coins">比特幣反彈救不了渣打的 $60,000</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-metaplanet-exit-clause">Metaplanet 可能變成 Strategy 優先股接盤者</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-ethereum-focil">以太坊讓出 FOCIL，區塊建構者先贏</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-anything-shutdown">把 Anything 之死怪給 Apple，LP 會學錯教訓</a></li>
+  </ol>
+</nav>
+
+<!-- AI · 科技 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">AI &middot; 科技</span>
+    <span class="section-rule"></span>
+    <span class="section-count">2 篇</span>
+  </div>
+
+  <article class="article" id="ai-nsa-crypto-research">
+    <div class="article-meta">
+      <span class="article-source">OpenAI 官方 · CNBC（Reuters 稿）· The Block · CyberScoop · CoinDesk</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>NSA 想管 AI 密碼學研究，結果只綁住美國閉源模型的客戶</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">OpenAI 與 Anthropic 是兩家主要的前沿 AI 實驗室。12-05 兩家發出聯合聲明，承認研究員在測試未發布模型時，各自找到部分網路密碼學在底層數學上的弱點。聲明稱這些弱點「一直都存在」，也不影響 NIST 後量子標準（post-quantum cryptography，設計來抵抗量子電腦攻擊的新一代加密）。兩家並把自家系統的後量子遷移從「數年後」提前到 2027 上半年。隔天 Reuters 引述兩名匿名人士報導，NSA 正研擬限制 AI 公司的密碼學研究，選項有三個：要求安全許可（security clearance，政府核發的機密存取資格）、限制商業用戶用 AI 找密碼弱點、讓 NSA 對重大破解成果「搶先看」。Google（11 月起）、Anthropic（10 月起）與 OpenAI 已應 NSA 要求暫停相關研究。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究指向一個結論：NSA 這套限制真正管得到的，只有美國閉源模型的 API。暫停研究收不回已訓練的權重，而「限制商業用戶找密碼弱點」本質上是推論端的防護欄，開源權重模型和中國模型完全不受約束。同一則報導引述的未驗證估計稱中國模型只落後約 90 天，所以被綁手的是 OpenAI、Anthropic、Google 的企業資安客戶，受益的是它們的對手（信心中等，要看條文會不會延伸到權重出口管制）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果做密碼學研究要先拿安全許可，OpenAI 和 Anthropic 有多少研究員拿不到？投資人估值裡的「研究護城河」還算數嗎？</li>
+        <li>嘴上說不該限制研究，私下早就停工配合，這會不會是在替「政府特許的密碼學研究」鋪路，把沒有許可的競爭者擋在門外？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-openai-subscription-gap">
+    <div class="article-meta">
+      <span class="article-source">TechCrunch（引述 WSJ）· The Next Web · The Decoder</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>OpenAI 廣告灌水是小事，訂閱落後兩成才會壓估值</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">OpenAI 是 ChatGPT 的開發商。WSJ 引述消息來源指出，它 11 月底的年化營收約 $50B，與兩個月前大致持平，比內部第四季目標低近 20%。年化營收（annualized revenue）是用近期收入推估的全年數字，不是財報營收。消息來源把停滯歸因於 11-17 推出、反應平淡的 GPT-6.2。GPT-6.2 上線時有計費錯誤，修正後使用者在 Astra 方案會快 40% 撞到用量上限，在 Sol 方案快 25%。CFO Sarah Friar 12-03 說 ChatGPT 廣告年化達 $3B，不到一個月前還是 $2B，但她承認這是用 Cyber Monday 單日推算。OpenAI 帳上現金逾 $130B，募資目標據報從 $30B 縮到約 $20B。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">廣告數字確實灌水，Cyber Monday 是全年零售廣告的峰值日，常態年化比較接近 $2B 至 2.5B。但這 $0.5B 至 1B 的落差只占總營收 1% 到 2%，動不了 IPO 定價，真正會壓估值的是核心訂閱比目標低約兩成。研究另以低信心指出一條線索：所謂「修正」計費其實是變相縮配額，代表 GPT-6.2 的推論成本壓力大到 OpenAI 寧可冒流失用戶的風險，訂閱停滯可能有一部分是自己造成的。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>扣掉被計費錯誤趕走、沒再回來的人，GPT-6.2 的七日留存跟 GPT-6 首週比，是進步還是退步？</li>
+        <li>廣告帶來的免費流量越多，推論成本就越高。ChatGPT 要到多大的日活量級，每次廣告展示的毛利才會轉負？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- Web3 · Crypto -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">Web3 &middot; Crypto</span>
+    <span class="section-rule"></span>
+    <span class="section-count">3 篇</span>
+  </div>
+
+  <article class="article" id="web3-btc-exposed-coins">
+    <div class="article-meta">
+      <span class="article-source">CNBC · CoinDesk · The Block · Axios（經轉述）</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>比特幣反彈救不了渣打的 $60,000：200 萬顆曝光幣沒軟分叉就無解</h3>
+    <div class="key-signal">
+      <span class="key-signal-icon">!</span>
+      <span class="key-signal-text">這是今天研究中唯一信心為高的結論，它說明比特幣的問題不會跟著恐慌一起消退。</span>
+    </div>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">比特幣 12-04 夜間約半小時內從近 $47,500 跌破 $42,000，週六低點約 $40,900，是近三年最低。從週二收盤算，跌幅超過四分之一。週一亞洲時段反彈到約 $46,251。週五 24 小時的槓桿清算（liquidation，保證金不足被交易所強制平倉）約 $4.48B。從週四起，期貨淨賣壓約 $8.3B，現貨只有 $349M。渣打數位資產研究主管 Geoffrey Kendrick 12-04 把 2026 年底目標從 $100,000 砍到 $60,000。他的理由是約 200 萬 BTC 放在公鑰已曝光的舊地址（exposed public key，舊式地址在鏈上公開了公鑰，若橢圓曲線被破解，私鑰可被反推）。他估計這批幣會形成兩到三年的懸壓（overhang，隨時可能湧入市場的潛在賣壓）。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">價格反彈解決不了渣打砍目標的理由。比特幣鏈上沒有任何現成機制能區分或限制「公鑰已曝光的 UTXO（未花費的交易輸出，比特幣記帳的基本單位）」，腳本層也無法事後加鎖，所以不管是凍結還是強制遷移這 200 萬顆幣，都得先通過共識變更，懸壓才會拖上兩到三年。輸家是 BTC 持有人和 Strategy 這類大戶，能直接重排升級的以太坊在這場比較中占上風。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>渣打說偏好 ETH 勝過 BTC，它的 OTC 交易台和託管業務真的有把機構客戶從 BTC 搬到 ETH 嗎，還是只停在研報上？</li>
+        <li>這一週 $4.5B 的清算，手續費和資金費率最後流進了誰的口袋？Deribit、幣安，還是做市商？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-metaplanet-exit-clause">
+    <div class="article-meta">
+      <span class="article-source">CoinDesk · Bitcoin Magazine · The Block</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Metaplanet 的退場條款，可能讓它變成 Strategy 優先股的接盤者</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Metaplanet 是東京上市的數位資產財庫公司（DAT，以持有加密貨幣為主要業務的上市公司），持有約 44,000 BTC，是第二大企業持有者。12-04 它撤回 2026 年底持有 100,000 BTC 的目標，改為必要時可分階段賣出最多 15%，約 6,600 BTC。賣幣所得可用於買回股票、贖回自家 MERCURY 優先股、購買其他比特幣財庫公司的優先股，或再買比特幣。公告寫明尚未決定出售。它自 12-01 起不再公布錢包地址。公告當天股價跌 11.9% 到 ¥141，是兩年低點。同週最大持有者 Strategy（852,500 BTC）股價跌近 20%，比特幣未實現虧損約 $23B。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">「買同業優先股」這條不是煙幕彈，標的已經存在，Strategy 就發行了 STRK、STRF、STRD、STRC 多檔優先股。實際效果是 Metaplanet 可能用自己的比特幣去承接 Strategy 的股息與信用風險，比特幣再跌時，兩家的資產負債表會一起惡化。輸家是兩邊的普通股股東（信心中等，要看 Metaplanet 下一季持股揭露才知道它有沒有真的買）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果 Metaplanet 真的拿賣幣的錢去買同業優先股，日本會計準則下的減值測試，會不會在下一輪下跌時讓兩家同步減記？</li>
+        <li>Metaplanet 不再公布錢包地址，是怕每次移幣都被 Lookonchain 盯上、引發拋售嗎？那它之後要靠什麼讓投資人相信它？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-ethereum-focil">
+    <div class="article-meta">
+      <span class="article-source">CoinDesk · The Block · FXStreet</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>以太坊為後量子讓出 FOCIL，先贏的是握有審查權的區塊建構者</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">以太坊核心開發者在 All Core Devs（ACD，核心開發者定期會議）上撤回對 FOCIL 的支持，撤回者包括 FOCIL 的提案人 Thomas Thiery。FOCIL（Fork-Choice enforced Inclusion Lists）是強制區塊納入特定交易的機制，用來防止區塊建構者審查交易，也是 2026 年 4 月選定的 2027 年 Hegota 升級主打功能。撤回的理由是「前沿 AI 實驗室對密碼學的新古典攻擊」。Hegota 的重心改為支援後量子簽章的 frame transactions，正式簽核在本週會議，範圍兩週內定案。依據主要是 Justin Drake 在 X 上說 AI 找到改良的橢圓曲線離散對數古典攻擊，但他自稱這是「speculative best guesses」，至今沒有任何機構或實驗室點名受影響的演算法。ETH 同期跌破 $1,500。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">這次重排的隱性贏家，是主導 MEV-Boost（讓驗證者把出塊外包給專業建構者的中介軟體）的少數區塊建構者。FOCIL 延後，等於讓他們繼續握有審查交易的能力。以太坊基金會沒有人公開確認看過實驗室的技術細節，研究判斷這是一筆不對稱風險的避險，就算威脅最後是假警報，延遲的成本也已經落在需要抗審查的使用者身上（信心中等）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>三個月內連做兩次硬分叉，驗證者的運維和合規成本，最後是以太坊基金會吸收、Lido 這類質押服務商吸收，還是轉嫁給持幣人？</li>
+        <li>MEV-Boost 的壟斷率超過 90%，又要同時上後量子密碼庫和共識層變更，誰有能力把這些全部審計完，還不出回歸錯誤？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- VC · 投資動態 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">VC &middot; 投資動態</span>
+    <span class="section-rule"></span>
+    <span class="section-count">1 篇</span>
+  </div>
+
+  <article class="article" id="vc-anything-shutdown">
+    <div class="article-meta">
+      <span class="article-source">TechCrunch · Superpowerdaily · Atlabyte</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>把 Anything 之死怪給 Apple，LP 會學錯教訓</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Anything 是舊金山的 vibe-coding 新創（vibe coding，用自然語言叫 AI 寫出整個 app）。它 2025 年以 $100M 估值募得 $11M，投資人包括 Footwork、Uncork Capital、Bessemer Venture Partners、M13。現在它宣布關閉 AI app 產生器：12-11 停用編輯器，2027-01-04 停止託管，並建議用戶遷到對手 Replit。8 月推出的 agent 平台 Skydive 也一併收掉。公司沒說明關閉原因，它的 App 今年兩度被 Apple 下架。數天前，印度 vibe-coding 新創 Rocket 因募資破局關閉。同一週，Cognition 以 $78B 估值募逾 $3B。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">把 Anything 之死歸咎於 Apple 是錯的歸因。同週倒下的 Rocket 跟 Apple 毫無關係，它是募資失敗，兩案的共同因子是資本，不是 App Review。不過 App Store 條款 2.5.2 明文禁止 app 下載並執行會改變功能的程式碼，手機端 app 產生器沒把這條算進風險，本來就是盡職調查的漏洞，贏家是走 web 優先、本來就不用過這關的 Replit 和 Lovable（信心中等，關閉主因仍未證實）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Footwork、Uncork、Bessemer、M13 投 vibe-coding 時用的勝率模型，到底有沒有把 Apple 審核風險算進去？</li>
+        <li>Replit 的託管部署也走 WebView 封裝，它靠什麼具體機制，避免像 Anything 一樣被下架？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<footer class="footer">
+  <span class="footer-brand">Your Daily Dose of News</span>
+  <span class="footer-date">2026-12-07</span>
+</footer>
+
+<!-- Note: podcast player HTML is injected post-render by src/publish/web.py.
+     Do NOT include player markup here — it would leak into archive pages
+     where no podcast.mp3 exists for that date. -->
+
+<script>
+  const bar = document.getElementById('progress-bar');
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    btn.classList.toggle('visible', window.scrollY > 300);
+  }, { passive: true });
+  // Note: podcast player JS is injected post-render by src/publish/web.py
+  // for the date being published. Do NOT add it here.
+</script>
+</body>
+</html>
