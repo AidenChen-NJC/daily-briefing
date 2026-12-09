@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Daily Dose of News — 2026-12-09</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:           #fafaf8;
+      --surface:      #ffffff;
+      --ink:          #111111;
+      --ink-body:     #2a2a2a;
+      --ink-muted:    #6b6b6b;
+      --ink-faint:    #a0a0a0;
+      --rule:         #e0e0e0;
+      --rule-light:   #eeeeee;
+      --accent:       #c4841d;
+      --accent-soft:  #f5ead6;
+      --accent-text:  #8a5c10;
+      --insight-bg:   #f7f5f0;
+      --insight-rule: #c4841d;
+      --thought-bg:   #f0f4f8;
+      --thought-accent: #4a6fa5;
+      --thought-text: #2c3e5a;
+      --tag-ai:       #1a7a4c;
+      --tag-ai-bg:    #e6f4ed;
+      --tag-web3:     #4a5ba8;
+      --tag-web3-bg:  #e8eaf6;
+      --tag-vc:       #a84a4a;
+      --tag-vc-bg:    #f6e8e8;
+      --signal-bg:    #fffbf0;
+      --signal-border:#e8c862;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:           #0e0e0c;
+        --surface:      #1a1a18;
+        --ink:          #ececec;
+        --ink-body:     #c8c8c0;
+        --ink-muted:    #808078;
+        --ink-faint:    #505050;
+        --rule:         #2a2a28;
+        --rule-light:   #1f1f1d;
+        --accent:       #d4a03a;
+        --accent-soft:  #2a2418;
+        --accent-text:  #d4a03a;
+        --insight-bg:   #16150f;
+        --insight-rule: #d4a03a;
+        --thought-bg:   #12161c;
+        --thought-accent: #6a8ec8;
+        --thought-text: #8aaccf;
+        --tag-ai:       #5cb88a;
+        --tag-ai-bg:    #14241c;
+        --tag-web3:     #7a8ad8;
+        --tag-web3-bg:  #181a28;
+        --tag-vc:       #d87a7a;
+        --tag-vc-bg:    #281818;
+        --signal-bg:    #1c1a10;
+        --signal-border:#8a7530;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 2px; width: 0%;
+      background: var(--accent);
+      z-index: 100;
+      transition: width .08s linear;
+    }
+
+    #back-top {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 40px; height: 40px;
+      background: var(--ink);
+      border: none; border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .2s;
+      color: var(--bg);
+      font-size: 16px; font-weight: 500;
+      z-index: 99;
+      box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    }
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { transform: translateY(-2px); }
+
+    .header {
+      padding: 72px 0 48px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 48px;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .header-date {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .header-count {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .header h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .header-lede {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.85;
+      max-width: 600px;
+    }
+
+    .toc {
+      margin-bottom: 56px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .toc-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 16px;
+    }
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+    .toc-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toc-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .toc-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .toc-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .toc-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .toc-list a {
+      font-size: 13px;
+      color: var(--ink-body);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color .15s;
+    }
+    .toc-list a:hover { color: var(--accent); }
+
+    .section-block { margin-bottom: 72px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .section-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-faint);
+      letter-spacing: .04em;
+    }
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .section-count {
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: .06em;
+    }
+
+    .article {
+      margin-bottom: 56px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--rule-light);
+      scroll-margin-top: 24px;
+    }
+    .article:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .article-source {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .article-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .article-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .article-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .article-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .article h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(20px, 3.5vw, 24px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      letter-spacing: -.01em;
+      margin-bottom: 20px;
+    }
+
+    .key-signal {
+      background: var(--signal-bg);
+      border: 1px solid var(--signal-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .key-signal-icon {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      background: var(--signal-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      margin-top: 1px;
+    }
+    .key-signal-text {
+      font-size: 13px;
+      color: var(--accent-text);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .context-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+    .factual-context {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14px;
+      color: var(--ink-body);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .insight {
+      background: var(--insight-bg);
+      border-left: 3px solid var(--insight-rule);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border-radius: 0 6px 6px 0;
+    }
+    .insight-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 12px;
+    }
+    .insight-text {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.95;
+    }
+
+    .thought {
+      background: var(--thought-bg);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+    .thought-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--thought-accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .thought-label::before {
+      content: '';
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid var(--thought-accent);
+      border-radius: 50%;
+      opacity: .5;
+    }
+    .thought ol {
+      list-style: none;
+      counter-reset: q;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .thought ol li {
+      font-size: 13.5px;
+      color: var(--thought-text);
+      line-height: 1.75;
+      padding-left: 28px;
+      position: relative;
+      counter-increment: q;
+    }
+    .thought ol li::before {
+      content: counter(q);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px; height: 20px;
+      background: var(--thought-accent);
+      color: var(--thought-bg);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      opacity: .3;
+      line-height: 1;
+    }
+
+    /* Note: Floating podcast player CSS/HTML/JS is injected post-render by
+       src/publish/web.py at publish time (only for the date being published).
+       Do NOT add player markup here — it would override the per-day inject and
+       leak into archive pages where no mp3 exists. */
+
+    .footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-brand {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-faint);
+    }
+    .footer-date {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0 20px 80px; }
+      .header { padding: 48px 0 32px; }
+      .toc-list { grid-template-columns: 1fr; }
+      .insight { padding: 20px 20px; }
+      .thought { padding: 16px 18px; }
+      #back-top { bottom: 20px; right: 20px; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YE6NJ2QJ63"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YE6NJ2QJ63');
+  </script>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button id="back-top" aria-label="回到頂端" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<header class="header">
+  <div class="header-meta">
+    <span class="header-date">2026 年 12 月 9 日　星期三</span>
+    <span class="header-count">7 篇</span>
+  </div>
+  <h1>延後，不等於解除</h1>
+  <p class="header-lede">今天每個故事裡都有人鬆了一口氣，而那口氣都鬆得太早。期限、指數、談判、量子升級，表面上全被往後推，真正的帳單卻還在路上。</p>
+</header>
+
+<nav class="toc" aria-label="文章目錄">
+  <div class="toc-label">Today's Agenda</div>
+  <ol class="toc-list">
+    <li><span class="toc-tag ai">AI</span><a href="#ai-nvidia-10q">Nvidia 的雷埋在一月的年報</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-microsoft-safety-law">Microsoft AI 安全法的真正受益者</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-nyt-grok">NYT 告 Grok，傷不了 SpaceX</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-strategy-quantum">Strategy 怕的是被迫賣幣</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-proto-leverage">Proto 的 10 倍槓桿與壞帳</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-anthropic-index">五州要 Anthropic 延後進指數</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-tesla-spacex">Tesla 與 SpaceX 卡在保密許可</a></li>
+  </ol>
+</nav>
+
+<!-- AI · 科技 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">AI &middot; 科技</span>
+    <span class="section-rule"></span>
+    <span class="section-count">3 篇</span>
+  </div>
+
+  <article class="article" id="ai-nvidia-10q">
+    <div class="article-meta">
+      <span class="article-source">Yahoo Finance、City AM、DPA、Financial Times</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>Nvidia 今天交得出 10-Q，真正的雷埋在一月的年報</h3>
+    <div class="key-signal">
+      <span class="key-signal-icon">!</span>
+      <span class="key-signal-text">市場盯著 12-09 的季報期限，但 Nvidia 治理問題真正的結算日在一月底。</span>
+    </div>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Nvidia 是全球最大的 AI 晶片公司，12-04 收盤後向 SEC 申報延遲提交 10-Q（美國上市公司季報），原因是董事會自查發現財報內部控制有「重大缺失」（material weakness，可能導致財報重大錯誤的內控缺陷），並指高層「未建立適當的高層基調」（tone at the top，管理層對誠信與合規的示範作用）。起因是黃仁勳沒有依行為準則揭露他與新加坡客戶 Megaspeed 前高管 Alice Huang 的關係。Megaspeed 被美方懷疑走私先進晶片到中國，爭議點在雙方交易是否該列為關係人交易（related-party transaction，公司與高層有私人關聯對象之間的交易）。股價週五跌近 8%，週一盤中再跌最多 7%，前瞻本益比（forward P/E，以未來一年預估獲利計算）跌到 9.6 倍，五年平均是 35.0 倍。新期限是 12-09。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">今天交出 10-Q 的門檻其實很低：季報只經會計師「核閱」不經「查核」，只要漏揭露的交易金額不重大，揭露缺失加上補救計畫就能過關，也不必重編財報（restatement）。真正的雷在 2027 年 1 月底的年報 10-K，「高層基調」這種缺失很難在七週內補救並通過測試，簽證會計師 PwC 對內控出具否定意見幾乎是基本情境。市場如果因為一份乾淨的 10-Q 鬆一口氣，等於把延後當成解除。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>本益比 9.6 倍代表市場已經在打司法折價，但 63 位分析師的共識 EPS $16.61 還沒人把出口禁令升級放進基本情境。誰會先砍數字，賣方，還是用腳投票的買方？</li>
+        <li>如果你是一家想搶 Nvidia 東南亞客戶的晶片新創，最難複製的到底是 CUDA 生態，還是出口許可的合規能力？Nvidia 真正的防線是技術鎖定，還是監管門檻？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-microsoft-safety-law">
+    <div class="article-meta">
+      <span class="article-source">TheNextWeb、The Thursday Times、Financial Times／CNBC</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>Microsoft 的 AI 安全法，最大受益者是 DeepSeek 和 Qwen</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Microsoft 總裁 Brad Smith 12-08 發表 65 頁白皮書〈AI Safety Can't Wait〉，要求國會在 2027 上半年通過兩黨 AI 安全法。核心設計是「真正最前沿」的前沿模型（frontier model，能力最強的那一級 AI）發布前要由政府測試，政府可叫停或延後。開放權重模型（open-weight model，公開模型參數、任何人可下載自架的模型）排除在發布前審批之外，改由雲端業者做 KYC（know your customer，核查誰在用模型）。白皮書也主張禁止民間部署專門破解加密的 AI、限制無人監督的遞迴自我改進（recursive self-improvement，AI 自己改良自己），重大事件須在 72 小時內通報。川普政府與黃仁勳反對任何 AI 監管，FT 認為即使民主黨掌控兩院，法案也可能遭總統否決（veto）。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">這套門檻真正對開源豁免的是「發布前審批」，不是能力限制：破解加密的禁令按條文不分開源閉源，但對自架部署幾乎無法執行，雲端 KYC 也只抓得到跑在大型雲端上的模型。所以最大受益者不是 Meta（它的最前沿模型已轉向閉源），而是 DeepSeek、Qwen 這類中國開放權重模型。最大輸家是 OpenAI 和 Anthropic，同等能力的模型，閉源要排隊審批，開源直接免審。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果你是一家中型 AI 公司，想繞過 Azure 和 AWS 自建推論，在這套規則下最難突破的監管壁壘具體是哪一道？</li>
+        <li>雲端業者負責 KYC、最前沿算力移進國家實驗室，這套規則一旦落地，Azure 的守門人地位值多少錢？Smith 有沒有算過這對 OpenAI 和 Anthropic 毛利率的衝擊，還是他其實就是在替護城河定價？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-nyt-grok">
+    <div class="article-meta">
+      <span class="article-source">Axios、Reuters、The Information</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>NYT 告 Grok 的賠償金傷不了 SpaceX，兩州兒少案才會</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">紐約時報 12-07 在北加州聯邦法院控告 SpaceX Super Intelligence（原 xAI，併入 6 月上市的 SpaceX 後於 10 月更名），指 Grok 未經授權用數百萬篇 NYT 文章訓練，能逐字重現內容並繞過付費牆（paywall），不屬合理使用（fair use，美國版權法允許有限度未授權使用的例外），求償數十億美元。這是 NYT 繼 2023 年底告 OpenAI 與 Microsoft 後的第二起 AI 訴訟。11-23 維吉尼亞與奧勒岡兩州已因 Grok 產生未經同意的性影像（含兒少性剝削內容）另行提告。SpaceX 市值約 $1.7T。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">NYT 的求償對 SpaceX 財報幾乎無感：依 ASC 450（美國訴訟損失的會計準則），損失要「很可能」且「可估計」才需提列，訴訟早期準備金大多是零，就算賠 $5B 也只佔估值約 0.3%。參考錨點是 Anthropic 2025 年因盜版書籍和解的 $1.5B，而那一案還多了盜版取得這個加重因素。Grok 真正會拖累估值的是兩州兒少案，產品被迫限縮，加上一家國防承包商在政府合約上的聲譽風險，比任何版權賠償都傷。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果子公司真被判數十億賠償，母公司的國防合約資格會不會因為這筆或有負債（contingent liability，視判決結果才會成立的負債），觸發國防合約審計署的財務能力覆核？</li>
+        <li>如果你明天要做一個 AI 搜尋產品，「逐字重現」和「摘要改寫」的法律邊界到底在哪？Perplexity 和 Google AI Overview 現在靠的是技術上避開逐字輸出，還是先把授權費談好？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- Web3 · Crypto -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">Web3 &middot; Crypto</span>
+    <span class="section-rule"></span>
+    <span class="section-count">2 篇</span>
+  </div>
+
+  <article class="article" id="web3-strategy-quantum">
+    <div class="article-meta">
+      <span class="article-source">The Block、CNBC、CoinMarketCap</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Strategy 怕的不是量子，是被迫賣幣的那一天</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">比特幣開發者 12-07 公布後量子升級設計：以雜湊簽章（hash-based signature，安全性只依賴雜湊函數，被認為能抵抗量子電腦）SHRINCS 為永久基礎，P-521 曲線為過渡選項，直接跳過比特幣現用的 secp256k1 曲線，草案 BIP（比特幣改進提案）預計 2027 年 1 月底完成。全球最大的比特幣財庫公司 Strategy，其執行長 Phong Le 透過 Mizuho 表示，交易所、錢包與硬體廠商的遷移最快要到 2027 年第二季底。11-30 至 12-06 這一週，Strategy 花 $292.7M 回購優先股（preferred stock，領固定股息、清償順位優先於普通股），只花 $24.1M 買 500 BTC。MSTR 收在 $64.40，近一個月跌近 50%，比特幣約 $46,800，恐懼貪婪指數只有 3。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">這筆回購不是「擔心量子」的證據，而是在防守普通股：優先股有固定股息，MSTR 一個月腰斬後，股息壓力可能逼它賣幣或增發普通股，若能低於面額回購，等於用現金去槓桿。贏家是普通股東和想脫手的優先股持有人，輸家是比特幣價格，因為最大的買家上週只出了 $24.1M。Phong Le 說量子風險不讓他失眠「但敘事會」，他真正在防的是被迫賣幣的那一天。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>「絆索」規則假設 P-521 被攻破後社群能迅速同意停用，但 SegWit 和 Taproot 的軟分叉（soft fork，向下相容的協議升級）都花了一年以上才啟動。緊急停用到底誰有權觸發，還是又要等礦工表態？</li>
+        <li>Coinbase 和 Fidelity 作為大戶的託管方，現在真正在做的是幫客戶升級錢包，還是私下建議他們減倉？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-proto-leverage">
+    <div class="article-meta">
+      <span class="article-source">Multicoin Capital〈Real World Metrics〉、The Block</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Proto 的 10 倍槓桿，壞帳會落回自己的資產負債表</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Proto 是建在 Solana 上的純量預測市場（scalar prediction market，依實際數字比例結算，不是是或否的全有全無）。交易者可對單一公司 KPI 做多做空，例如 Nvidia 資料中心營收、Micron DRAM 營收、Starlink 營收，最高 10 倍槓桿，依 SEC 申報數字以 USDC 結算。它完成 $5M 種子輪，Multicoin Capital 領投，Coinbase Ventures 參與，採 SAFE（未來股權簡單協議）附代幣認股權證。12-08 開放 14 個市場的 beta，候補名單逾 7,000 人，2027 年 2 月公開上線，不對美國與加拿大用戶開放。初期流動性由少數造市商（market maker）提供，其中包含 Proto 的關係企業，收入來自手續費與清算罰金。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">財報數字公布是瞬間跳到結算值，中間沒有可供清算的價格路徑，Solana 400 毫秒的出塊速度在這裡毫無用處，10 倍槓桿下 KPI 偏離報價 10% 就歸零。Nvidia 資料中心營收很少偏離這麼多，但 Starlink 營收、GTA 銷量、Tinder 訂閱數這類小口徑指標，意外幅度隨時可能超過 10%，留下壞帳缺口。吸收缺口的是 Proto 關係企業造市商，也就是 Proto 自己的資產負債表。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>公司可以重編財報、調整部門口徑。如果某個 KPI 在合約結算後被追溯修訂，已經結清的盈虧算數嗎？</li>
+        <li>alpha 階段那 100 個交易者，七天後還有幾個在交易？流動性有多少其實是 Proto 自家造市商在跟自己對做？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- VC · 投資動態 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">VC &middot; 投資動態</span>
+    <span class="section-rule"></span>
+    <span class="section-count">2 篇</span>
+  </div>
+
+  <article class="article" id="vc-anthropic-index">
+    <div class="article-meta">
+      <span class="article-source">Reuters、Bloomberg Law、TheNextWeb</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>五州要求 Anthropic 延後進指數，但延後只會讓搶跑更久</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Anthropic 是 Claude 背後的 AI 公司，11-19 在 Nasdaq 上市，募資 $81.3B（史上最大），估值約 $1.5T，12-07 收盤 $115.68，比承銷價 $83 高約 39%。依 Nasdaq 為 SpaceX 修改的快速納入規則（fast entry rule，大型公司 IPO 後 15 個交易日即可進指數），它將在 12-11 收盤後進 Russell 1000、12-21 開盤前進 Nasdaq-100。麻州、新墨西哥、馬里蘭、伊利諾、華盛頓州五州財政官員 12-07 致信 Nasdaq 與 FTSE Russell 要求暫緩，理由是追蹤指數的被動基金（index fund）會被迫買進尚未沉澱的股票，並以 SpaceX 上市後在 $104.83 到 $225.64 之間擺盪為例。對照 S&amp;P 500 要求上市滿 12 個月、GAAP 獲利、公眾持股（public float，可在市場自由交易的股份）10% 以上。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">單純延後不會減少被動資金的買入量，只是換一天買，還把避險基金搶跑的視窗拉得更長。真正能降低衝擊的只有兩種做法：等 180 天閉鎖期（lock-up，上市前股東不得賣股的期間）約在 2027 年 5 月解除、流通籌碼變大後再納入，或改用流通調整與分批納入。五州的信兩項都沒提，反而夾帶對創辦人控制權與算力支出的批評，他們要的可能不是執行面的解法，而是替股東會議題鋪路。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>快速納入規則假設巨型 IPO 能在 15 個交易日內完成價格發現。Anthropic 的流通比例和每日換手率真的到了這個門檻，還是造市商在撐一個看起來正常的買賣價差？</li>
+        <li>如果你是明年要上市的 Mistral 或 Cohere，看完 Anthropic 被五州公開點名，Nasdaq 快速通道對你是加分還是毒藥？上市前是不是得先去討好州退休基金？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="vc-tesla-spacex">
+    <div class="article-meta">
+      <span class="article-source">CNBC、NBC News、Washington Post</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>Tesla 與 SpaceX 談不攏的不只是價格，是國防保密許可</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Tesla 與 SpaceX 12-07 分別向 SEC 申報終止合併談判，雙方特別委員會（special committee，處理利益衝突交易的獨立董事小組）在估值上談不攏，CNBC 報導 Tesla 的收購溢價（takeover premium）在 10% 到 30% 之間仍無交集。這原本會是史上最大的合併，Tesla 市值約 $1.6T，SpaceX 約 $1.7T。Tesla 當天跌 10.36%，跌破 $370，回到 Musk 證實談判前的位置，SpaceX 跌 2.89%，早盤約 $133，低於 IPO 價 $135。William Blair 列出的阻力除了估值，還有國會對 Nvidia 中國出口的調查、SpaceX 的國防承包商身分與 Tesla 的中國曝險，前 Tesla 高管 McNeill 則認為可能六個月後再談。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">監管障礙不在一般以為的 CFIUS（美國外國投資委員會），它只審外資收購，兩家都是美國公司。真正的關卡是國防部對涉密承包商的外國控制審查：Tesla 上海廠與中國政府的深度往來，會讓合併後實體的保密許可被重新檢視，加上國會因 Nvidia 案對中國曝險格外敏感。這是結構性障礙，McNeill 說的「六個月後再來」很難靠時間解決。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>SpaceX 把閒置機房算力租給 Google 和 Anthropic，但它受 ITAR 與國防承包商資訊隔離約束。沒有合併帶來的結構重組，這門生意要怎麼擴大到商業 AI 客戶而不觸發國安審查？</li>
+        <li>Google 和 Anthropic 租 SpaceX 的算力，是會長期續約的客戶，還是只在等自家機房蓋好的過渡方案？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<footer class="footer">
+  <span class="footer-brand">Your Daily Dose of News</span>
+  <span class="footer-date">2026-12-09</span>
+</footer>
+
+<!-- Note: podcast player HTML is injected post-render by src/publish/web.py.
+     Do NOT include player markup here — it would leak into archive pages
+     where no podcast.mp3 exists for that date. -->
+
+<script>
+  const bar = document.getElementById('progress-bar');
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    btn.classList.toggle('visible', window.scrollY > 300);
+  }, { passive: true });
+  // Note: podcast player JS is injected post-render by src/publish/web.py
+  // for the date being published. Do NOT add it here.
+</script>
+</body>
+</html>
