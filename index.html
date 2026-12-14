@@ -3,347 +3,175 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>每日市場情報 · Your Daily Dose of News</title>
+  <title>所有期數 · Your Daily Dose of News</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:           #f5f3ee;
-      --surface:      #fdfcf9;
-      --border:       #dedad2;
-      --border-light: #e8e5de;
-      --ink:          #18160f;
-      --ink-body:     #38342a;
-      --ink-muted:    #7c7868;
-      --ink-faint:    #b0ac9e;
-      --rule:         #c8c3b4;
-      --accent:       #7a6a48;
-      --accent-dark:  #5a4c32;
-      --accent-soft:  #ede6d6;
-      --accent-text:  #6a5a38;
+      --bg:           #fafaf8;
+      --surface:      #ffffff;
+      --ink:          #111111;
+      --ink-body:     #2a2a2a;
+      --ink-muted:    #6b6b6b;
+      --ink-faint:    #a0a0a0;
+      --rule:         #e0e0e0;
+      --rule-light:   #eeeeee;
+      --accent:       #c4841d;
+      --accent-soft:  #f5ead6;
+      --accent-text:  #8a5c10;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg:           #111008;
-        --surface:      #171510;
-        --border:       #2a2820;
-        --border-light: #222018;
-        --ink:          #ede8dc;
-        --ink-body:     #b8b2a0;
-        --ink-muted:    #706a58;
-        --ink-faint:    #403c30;
-        --rule:         #2a2820;
-        --accent:       #b09060;
-        --accent-dark:  #c8a870;
+        --bg:           #0e0e0c;
+        --surface:      #1a1a18;
+        --ink:          #ececec;
+        --ink-body:     #c8c8c0;
+        --ink-muted:    #808078;
+        --ink-faint:    #505050;
+        --rule:         #2a2a28;
+        --rule-light:   #1f1f1d;
+        --accent:       #d4a03a;
         --accent-soft:  #2a2418;
-        --accent-text:  #b09060;
+        --accent-text:  #d4a03a;
       }
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       background: var(--bg);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Noto Sans TC', 'Helvetica Neue', sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px 100px;
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
       color: var(--ink-body);
       -webkit-font-smoothing: antialiased;
-      padding: 60px 28px 80px;
     }
 
-    /* ── DECORATIVE RULE ABOVE ── */
-    .top-rule {
-      width: 1px;
-      height: 60px;
-      background: linear-gradient(to bottom, transparent, var(--rule));
-      margin: 0 auto 40px;
-    }
-
-    /* ── LABEL ── */
-    .label {
-      font-size: 11px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    /* ── MAIN CONTAINER ── */
-    .container {
-      max-width: 580px;
-      width: 100%;
-      text-align: center;
-    }
-
-    /* ── MASTHEAD ── */
-    .masthead {
-      margin-bottom: 20px;
-    }
-    .masthead h1 {
-      font-family: 'Noto Serif TC', serif;
-      font-size: clamp(2rem, 6vw, 3rem);
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.2;
-      letter-spacing: -.01em;
-      margin-bottom: 6px;
-    }
-    .masthead .en {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(.85rem, 2vw, 1rem);
-      font-weight: 400;
-      font-style: italic;
-      color: var(--ink-faint);
-      letter-spacing: .06em;
-    }
-
-    /* ── DIVIDER ── */
-    .ornament {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 28px 0;
-      justify-content: center;
-    }
-    .ornament::before, .ornament::after {
-      content: '';
-      width: 60px;
-      height: 1px;
-      background: var(--border);
-    }
-    .ornament-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--rule);
-    }
-
-    /* ── DESCRIPTION ── */
-    .description {
-      font-size: 14.5px;
-      line-height: 1.85;
-      color: var(--ink-muted);
-      margin-bottom: 36px;
-      max-width: 440px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .description strong {
-      color: var(--ink-body);
-      font-weight: 500;
-    }
-
-    /* ── STATS ROW ── */
-    .stats {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
+    .site-header {
+      padding: 72px 0 48px;
+      border-bottom: 2px solid var(--ink);
       margin-bottom: 40px;
     }
-    .stat {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
+    .site-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 12px;
+      font-style: italic;
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+      margin-bottom: 20px;
     }
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
+    .site-label a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .site-label a:hover { color: var(--accent); }
+    .site-header h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
       font-weight: 700;
       color: var(--ink);
-    }
-    .stat-label {
-      font-size: 11px;
-      color: var(--ink-faint);
-      letter-spacing: .06em;
-    }
-    .stat-sep {
-      width: 1px;
-      height: 36px;
-      background: var(--border);
-      align-self: center;
-    }
-
-    /* ── EMAIL FORM ── */
-    .form-wrap {
-      display: flex;
-      gap: 0;
-      max-width: 420px;
-      margin: 0 auto 16px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: var(--surface);
-      overflow: hidden;
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .form-wrap:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(122,106,72,.1);
-    }
-    .form-wrap input[type="email"] {
-      flex: 1;
-      border: none;
-      outline: none;
-      padding: 13px 16px;
-      font-family: 'Noto Sans TC', sans-serif;
-      font-size: 13.5px;
-      color: var(--ink);
-      background: transparent;
-    }
-    .form-wrap input::placeholder {
-      color: var(--ink-faint);
-    }
-    .form-wrap button {
-      flex-shrink: 0;
-      border: none;
-      outline: none;
-      cursor: pointer;
-      padding: 13px 20px;
-      background: var(--accent);
-      color: #fdfcf9;
-      font-family: 'Noto Sans TC', sans-serif;
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: .04em;
-      transition: background .15s;
-      white-space: nowrap;
-    }
-    .form-wrap button:hover { background: var(--accent-dark); }
-
-    /* ── SUCCESS STATE ── */
-    .success-msg {
-      display: none;
-      font-size: 13px;
-      color: var(--accent);
-      letter-spacing: .03em;
-      margin-bottom: 16px;
-    }
-
-    /* ── PRIVACY NOTE ── */
-    .privacy {
-      font-size: 11.5px;
-      color: var(--ink-faint);
-      margin-bottom: 32px;
-    }
-
-    /* ── DIVIDER LINE ── */
-    .or-divider {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      max-width: 300px;
-      margin: 0 auto 28px;
-    }
-    .or-divider::before, .or-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border-light);
-    }
-    .or-divider span {
-      font-size: 11px;
-      color: var(--ink-faint);
-      letter-spacing: .08em;
-    }
-
-    /* ── BROWSE BUTTON ── */
-    .browse-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 24px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      text-decoration: none;
-      color: var(--ink-muted);
-      font-size: 13px;
-      letter-spacing: .04em;
-      transition: border-color .15s, color .15s, background .15s;
-      background: transparent;
-    }
-    .browse-btn:hover {
-      border-color: var(--rule);
-      color: var(--ink-body);
-      background: var(--surface);
-    }
-    .browse-arrow {
-      font-size: 13px;
-      color: var(--accent);
-      transition: transform .15s;
-    }
-    .browse-btn:hover .browse-arrow { transform: translateX(3px); }
-
-    /* ── BOTTOM RULE ── */
-    .bottom-rule {
-      width: 1px;
-      height: 60px;
-      background: linear-gradient(to bottom, var(--rule), transparent);
-      margin: 48px auto 0;
-    }
-
-    /* ── LATEST TEASER ── */
-    .latest-teaser {
-      margin-top: 64px;
-      padding-top: 32px;
-      border-top: 1px solid var(--border-light);
-      max-width: 480px;
-      text-align: left;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-    .teaser-label {
-      font-size: 10.5px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
+      line-height: 1.25;
       margin-bottom: 12px;
     }
-    .teaser-headline {
-      font-family: 'Noto Serif TC', serif;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.5;
-      margin-bottom: 6px;
+    .site-tagline {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 20px;
     }
-    .teaser-summary {
+    .site-meta {
+      font-size: 12px;
+      color: var(--ink-faint);
+      letter-spacing: .04em;
+    }
+    .site-meta span + span::before { content: " · "; }
+
+    .entry-list { display: flex; flex-direction: column; gap: 0; }
+    .entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule-light);
+      text-decoration: none;
+      color: inherit;
+      transition: background .15s;
+      cursor: pointer;
+    }
+    .entry:hover { background: var(--surface); margin: 0 -12px; padding-left: 12px; padding-right: 12px; border-radius: 6px; }
+
+    .entry-date {
+      flex-shrink: 0;
+      width: 108px;
       font-size: 12.5px;
       color: var(--ink-muted);
-      line-height: 1.7;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-top: 2px;
     }
-    .teaser-meta {
-      margin-top: 10px;
+    .entry-weekday {
+      font-size: 11px;
+      color: var(--ink-faint);
+    }
+
+    .entry-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .entry-headline {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .entry-summary {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .entry-right {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .entry-count {
       font-size: 11px;
       color: var(--accent-text);
       background: var(--accent-soft);
-      display: inline-block;
-      padding: 2px 10px;
+      padding: 2px 8px;
       border-radius: 12px;
       font-weight: 500;
+      white-space: nowrap;
     }
-    .teaser-link {
-      display: block;
-      margin-top: 14px;
-      font-size: 12px;
+    .entry-arrow {
+      font-size: 14px;
       color: var(--accent);
-      text-decoration: none;
-      letter-spacing: .04em;
-      transition: opacity .15s;
+      transition: transform .15s;
     }
-    .teaser-link:hover { opacity: .7; }
+    .entry:hover .entry-arrow { transform: translateX(3px); }
 
-    @media (max-width: 480px) {
-      .stats { gap: 20px; }
-      .form-wrap { flex-direction: column; border-radius: 6px; }
-      .form-wrap input[type="email"] { border-bottom: 1px solid var(--border); }
-      .form-wrap button { text-align: center; border-radius: 0; }
+    @media (max-width: 520px) {
+      body { padding: 0 20px 80px; }
+      .entry { gap: 12px; }
+      .entry-date { width: 80px; font-size: 11.5px; }
+      .entry-summary { display: none; }
     }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -356,111 +184,1877 @@
   </script>
 </head>
 <body>
-
-  <div class="top-rule"></div>
-
-  <div class="label">Your Daily Dose of News</div>
-
-  <div class="container">
-
-    <div class="masthead">
-      <h1>每日市場情報</h1>
-      <div class="en">AI &middot; Web3 &middot; VC &middot; 科技趨勢</div>
+  <header class="site-header">
+    <div class="site-label">Your Daily Dose of News</div>
+    <h1>每一則都是對你有意義的洞察</h1>
+    <p class="site-tagline">不只是摘要，是讓你更聰明一點的思考點。</p>
+    <div class="site-meta">
+      <span>169 期</span>
+      <span>最新：2026-12-14</span>
     </div>
+  </header>
 
-    <div class="ornament">
-      <div class="ornament-dot"></div>
-      <div class="ornament-dot"></div>
-      <div class="ornament-dot"></div>
-    </div>
+  <main class="entry-list">
 
-    <p class="description">
-      每個工作日，一份看得完、看得懂、有意義的情報。<br>
-      <strong>不是新聞摘要</strong>，而是結構性的觀點，告訴你 <strong style="font-family: 'Playfair Display', serif; font-style: italic;">&ldquo;So What?&rdquo;</strong>
-    </p>
-
-    <div class="stats">
-      <div class="stat">
-        <span class="stat-num">169</span>
-        <span class="stat-label">期</span>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <span class="stat-num">1440+</span>
-        <span class="stat-label">則報導</span>
-      </div>
-      <div class="stat-sep"></div>
-      <div class="stat">
-        <span class="stat-num">每日</span>
-        <span class="stat-label">更新</span>
-      </div>
-    </div>
-
-    <!-- EMAIL FORM -->
-    <div class="form-wrap" id="form-wrap">
-      <input type="email" id="email-input" placeholder="your@email.com" autocomplete="email" />
-      <button onclick="handleSubscribe()">訂閱情報</button>
-    </div>
-    <p class="success-msg" id="success-msg">已收到，電子報功能正在製作中，敬請期待。</p>
-    <p class="privacy">免費訂閱 &middot; 隨時退訂</p>
-
-    <div class="or-divider"><span>或</span></div>
-
-    <a class="browse-btn" href="briefings.html">
-      直接在網站瀏覽
-      <span class="browse-arrow">&rarr;</span>
-    </a>
-
-    <!-- LATEST ISSUE TEASER -->
-    <a class="latest-teaser" href="briefings/2026-12-14.html">
-      <div class="teaser-label">最新一期 &middot; 2026-12-14</div>
-      <div class="teaser-headline">沒人在看的那筆帳</div>
-      <div class="teaser-summary">企業營收月增 1%、每募一塊錢只有 7.5 分買幣、一筆少了 12 位元組的輸出。今天每個故事的真相，都藏在一行大家順手滑過的數字裡。</div>
-      <div class="teaser-meta">9 篇 篇</div>
-      <span class="teaser-link">閱讀全文 &rarr;</span>
-    </a>
-
-  </div>
-
-  <div class="bottom-rule"></div>
-
-  <script>
-    async function handleSubscribe() {
-      const input = document.getElementById('email-input');
-      const btn   = document.querySelector('.form-wrap button');
-      const wrap  = document.getElementById('form-wrap');
-      const msg   = document.getElementById('success-msg');
-      const val   = input.value.trim();
-
-      if (!val || !val.includes('@')) {
-        input.style.outline = '2px solid #c0533a';
-        setTimeout(() => input.style.outline = '', 1200);
-        return;
-      }
-
-      btn.disabled    = true;
-      btn.textContent = '送出中…';
-
-      try {
-        const res = await fetch('https://bitter-lab-5214.nairuichen0720.workers.dev', {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body:    JSON.stringify({ email: val }),
-        });
-
-        if (res.ok) {
-          wrap.style.display = 'none';
-          msg.style.display  = 'block';
-        } else {
-          throw new Error(res.status);
-        }
-      } catch {
-        btn.disabled    = false;
-        btn.textContent = '訂閱情報';
-        input.style.outline = '2px solid #c0533a';
-        setTimeout(() => input.style.outline = '', 1200);
-      }
-    }
-  </script>
+  <a class="entry" href="briefings/2026-12-14.html">
+    <span class="entry-date">2026-12-14<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">沒人在看的那筆帳</span>
+      <span class="entry-summary">企業營收月增 1%、每募一塊錢只有 7.5 分買幣、一筆少了 12 位元組的輸出。今天每個故事的真相，都藏在一行大家順手滑過的數字裡。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-12-11.html">
+    <span class="entry-date">2026-12-11<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">借不到錢的訂單</span>
+      <span class="entry-summary">一份 $45B 的合約，銀行卻不肯拿它當擔保品。今天每一則故事都在問同一件事：帳面上的數字，到底有多少是真的握得住的？</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-12-09.html">
+    <span class="entry-date">2026-12-09<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">延後，不等於解除</span>
+      <span class="entry-summary">今天每個故事裡都有人鬆了一口氣，而那口氣都鬆得太早。期限、指數、談判、量子升級，表面上全被往後推，真正的帳單卻還在路上。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-12-08.html">
+    <span class="entry-date">2026-12-08<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">安全的代價誰來付</span>
+      <span class="entry-summary">聊天機器人的通報義務、比特幣的量子防護、半夜的保證金追繳、一枚還沒復飛的火箭——每一種「安全」背後都有人在默默買單，而那個人，通常不是你以為的那一個。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">4 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-12-07.html">
+    <span class="entry-date">2026-12-07<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">恐慌退了，裂縫還在</span>
+      <span class="entry-summary">價格反彈了，但讓市場崩跌的那道密碼學裂縫，還沒有人補上。從 NSA、以太坊到 Metaplanet，每個人都在用自己的方式避險，而避險的代價，正悄悄落到別人身上。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-12-04.html">
+    <span class="entry-date">2026-12-04<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">沒人說清楚的那條曲線</span>
+      <span class="entry-summary">一份沒點名任何演算法的通告，讓整個市場開始懷疑腳下那條橢圓曲線。而在密碼學之外，今天每一則故事都有同一個破口：表面上的保護，擋的往往不是真正會咬人的那一處。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-12-02.html">
+    <span class="entry-date">2026-12-02<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在驗證驗證者？</span>
+      <span class="entry-summary">兩個 kernel、29 個驗證者、一把叫 perplexity 的尺，今天每個「已經檢查過了」的背後，都藏著一個沒人真正檢查的環節。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-12-01.html">
+    <span class="entry-date">2026-12-01<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在替別人買單</span>
+      <span class="entry-summary">一次自願延後的訓練、一個被搬空的保護基金、一場低於淨值的增發、一張投給對手的支票——帳面上好像沒人虧錢，但每一筆成本，最後都落在某個沒被點名的人身上。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">4 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-30.html">
+    <span class="entry-date">2026-11-30<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在替別人買單</span>
+      <span class="entry-summary">今天每一則新聞底下，都藏著一張不是自己簽的帳單。從再也證明不了清白的模型、被迫替華府查戶口的東南亞雲端，到默默扛著壞帳的出借人——你可能也在名單上。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-29.html">
+    <span class="entry-date">2026-11-29<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在替別人買單</span>
+      <span class="entry-summary">從代工廠、合約 LP 到首日追高的散戶，今天每一則故事裡都有人沒被問過意見，就被寄了帳單。看完你會開始找：這次付錢的是誰？</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-27.html">
+    <span class="entry-date">2026-11-27<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰握著開關？</span>
+      <span class="entry-summary">一台機器人、一個信箱、一筆被凍結的穩定幣，看似毫不相干，其實都在問同一件事：出事的時候，誰有權按下那顆按鈕，又憑什麼收錢。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">3 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-26.html">
+    <span class="entry-date">2026-11-26<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">債市先開口了</span>
+      <span class="entry-summary">股價只跌了一點，但有人已經在偷偷買保險。今天每一則故事的真相，都藏在大家沒在看的那張表裡：擔保條款、成本基礎、早就簽好的行政命令。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-25.html">
+    <span class="entry-date">2026-11-25<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在賣，誰被套</span>
+      <span class="entry-summary">價格跌破的那一刻，大家都急著找兇手，但今天每一個故事裡，真正被套住的人都不是你第一眼以為的那個。先別急著下結論，看看賣的是誰、買單的又是誰。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-24.html">
+    <span class="entry-date">2026-11-24<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天誰在偷偷賣</span>
+      <span class="entry-summary">股價、ETF 流量、估值，每個數字背後都有人在出場，只是大家盯錯了方向。今天的七則，都在問同一件事：真正在動的那隻手是誰的？</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-23.html">
+    <span class="entry-date">2026-11-23<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">證明對了，但沒人看懂</span>
+      <span class="entry-summary">一份 25 萬頁的證明、一場沒人斷頭的崩盤、一條沒人想關的換幣通道——今天每個故事裡，大家盯著的地方都不是真正會出事的地方。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-21.html">
+    <span class="entry-date">2026-11-21<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在崩盤裡偷偷贏</span>
+      <span class="entry-summary">大盤一週蒸發全年漲幅，但跌得最慘的未必是你以為的那個人。今天三個故事，都在問同一件事：當潮水退去，站在鏈上哪個位置才決定生死。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">3 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-20.html">
+    <span class="entry-date">2026-11-20<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在替你接盤？</span>
+      <span class="entry-summary">從 Nasdaq 新股到鏈上認購、從 GPU 貸款到銀行條款，今天每個故事底下都藏著同一個問題：當價格往下走、當出事的時候，最後是誰的手伸出來接住。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-19.html">
+    <span class="entry-date">2026-11-19<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在付誰的帳單</span>
+      <span class="entry-summary">今天六個漂亮數字，有好幾個翻過來看，付錢的人和收錢的人其實是同一批。先別急著鼓掌，跟著錢走一圈再說。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-18.html">
+    <span class="entry-date">2026-11-18<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">數字都對，故事都歪</span>
+      <span class="entry-summary">今天每一個頭條數字都查得到出處，但多算的一週、不能回沖的減值、會在上市當天消失的虧損，正在悄悄改寫你以為讀懂的那個故事。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-17.html">
+    <span class="entry-date">2026-11-17<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">跌得少，不代表沒事</span>
+      <span class="entry-summary">表面上的數字都在說「還好」：跌幅比同業小、車價接近成本、週末也能轉帳。但每一個「還好」背後，都有一筆還沒被算進去的帳。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-16.html">
+    <span class="entry-date">2026-11-16<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">監管方言讓財報變審判，穩定幣在蒸發</span>
+      <span class="entry-summary">一邊是出口管制下的財務口徑戰，一邊是加密市場七週持續直線出金。兩條線都指向同一個問題：市場在檢驗信任邊界。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">2 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-14.html">
+    <span class="entry-date">2026-11-14<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">推論成本拐點已至</span>
+      <span class="entry-summary">AI 定價週期正在換向。「推論成本永遠下降」這條前提在本週正式被兩家頭部廠商同時推翻。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-13.html">
+    <span class="entry-date">2026-11-13<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">Nvidia CEO 黃仁勳辭職，一個人的信用在瞬間轉成系統風險</span>
+      <span class="entry-summary">全球最大晶片公司失去 CEO，失去的不只是一個決策者，而是三條命脈線同時承壓：晶片供給談判的人脈、客戶融資擔保的個人信用、AI 前沿生態的話語權。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-12.html">
+    <span class="entry-date">2026-11-12<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">算力、模型、監管三條線同時繃緊的一天</span>
+      <span class="entry-summary">基礎設施融資撞上供應鏈風險、模型公司的可解約權正在轉移賭注，而監管方則在打那個能否繞過規則的速度。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-11.html">
+    <span class="entry-date">2026-11-11<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">市場說了兩件事</span>
+      <span class="entry-summary">今天在等一個 CPI 數字，結果升息預期確認後，三個不同市場同時裂開：礦商把 BTC 換成說不清對象的應收款、加密資產成了最先賣掉的高 beta 部位、Anthropic 路演賣的是一個需要完美執行才能自圓其說的財務模型。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">4 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-10.html">
+    <span class="entry-date">2026-11-10<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">數字背後沒說的那半句話</span>
+      <span class="entry-summary">Anthropic 在 IPO 前一週發布新模型，Nvidia 最有效的遊說者成了立法靶心，澳洲航空的「AI 轉型」本質上是成本套利。七家私募認購者幾乎全是 Anthropic 的收款方。今日三則金融訊號背後的結構性問題。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-09.html">
+    <span class="entry-date">2026-11-09<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">每個醜聞背後都在算成本</span>
+      <span class="entry-summary">黃仁勳的婚外情打中華府的籌碼，Binance 的費用用來清掉散戶，Anthropic 的發電廠故事改寫了 IPO 價格。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">3 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-08.html">
+    <span class="entry-date">2026-11-08<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">消耗戰改變了定價規則</span>
+      <span class="entry-summary">AI 資料中心、資安、加密資產、鏈上治理、基金融資，今天五個故事的背後都是同一個邏輯：誰最能在新遊戲規則下活得最久。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-06.html">
+    <span class="entry-date">2026-11-06<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">賣壓的分界線，不在「有沒有做 AI」</span>
+      <span class="entry-summary">選舉改變了不確定期的長度，債務期限碰上槓桿融資，人形機器人拿到了第一個公開定價。三個分界線，同時考驗市場假設。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">12 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-05.html">
+    <span class="entry-date">2026-11-05<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">兩場收購、一場選舉、一份基金募資材料</span>
+      <span class="entry-summary">Meta 與 OpenAI 用併購在 AI coding 和儲存層重新定位，民主黨勝選讓加密業界發現槓桿已用盡，而 a16z 和 Bessemer 正用數字玩法把基金募資材料包裝成研究。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-04.html">
+    <span class="entry-date">2026-11-04<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">市場在看得見的地方，真正的風險在看不見的地方</span>
+      <span class="entry-summary">Big Tech 發債創新高，但表外風險是數字的 98%；Fairshake 花 $150M 買威懾；Revolut 公開了成本下沉的方法論。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">10 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-11-03.html">
+    <span class="entry-date">2026-11-03<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">每日簡報</span>
+      <span class="entry-summary">算力、贖回、與一鍵凍結</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-10-18.html">
+    <span class="entry-date">2026-10-18<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">預設這件事，正在決定 AI 的下一批輸家</span>
+      <span class="entry-summary">Replit 換掉 Claude、DeepSeek 綁騰訊工具、Circle 開放 CCTP——這週的三個事件都指向同一個邏輯：模型已經商品化，勝負現在落在誰掌握預設位和 harness。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-10-13.html">
+    <span class="entry-date">2026-10-13<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當安全研究員變成風險本身</span>
+      <span class="entry-summary">OpenAI 開除了評測中介，Anthropic 坦白訓練獎勵越界，Nvidia 在搶開源品牌，南韓用監管替本地寡占做客戶獲取：今天的故事講的都是「誰控制了評測與分銷，誰就控制了整條鏈條」。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-10-07.html">
+    <span class="entry-date">2026-10-07<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">主權資本在填補流動性缺口</span>
+      <span class="entry-summary">從 OpenAI 的 $1.4 兆定價到 DeepSeek 的 $12B 超募，今日主題串聯一股新勢力：新興資本不再等待公開市場退出窗口，而是用基礎設施落地權與技術獨占權來重新定義科技投資的遊戲規則。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-10-03.html">
+    <span class="entry-date">2026-10-03<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">管制在漏，算力在跑，法律在追</span>
+      <span class="entry-summary">OpenAI 追蹤蒸餾行為的同時，美國執法還在用兩年前的案子；規範 AI 主管決定的法律，遇上技術上難以解釋的系統；國防新創發現融資瓶頸其實不重要，真正限制產量的是製造業基礎設施。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-10-02.html">
+    <span class="entry-date">2026-10-02<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的世界：規則在追趕事實</span>
+      <span class="entry-summary">Pentagon 在鋪獨立預算線，SEC 在用行政規則寫沙盒，而 Anthropic 的 S-1 是精心設計的風險隔離牆。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-10-01.html">
+    <span class="entry-date">2026-10-01<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">政府出了兩張牌，有一張沒有子彈</span>
+      <span class="entry-summary">白宮協議要求外部評估，結果把評估機構拖進 FTC 調查；英國打出合規死線比美國更硬的牌。與此同時，Anthropic 的支出端被鎖死但收入端隨時可抽。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-09-30.html">
+    <span class="entry-date">2026-09-30<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天有一個假設被打破了</span>
+      <span class="entry-summary">從 Sonnet 拆掉 Opus 的定價理由，到 Grass 的 DePIN 護城河其實在索引伺服器而非節點數，再到每家消費級 agent 公司都在用 GMV 和毛利率的煙霧。今天你讀到的是對四個層級的假設的批判：模型分級、分散式基礎設施、估值倍數，以及平台對中介的真實態度。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-09-29.html">
+    <span class="entry-date">2026-09-29<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天，AI 公司在替自己的監管框架搶先畫靶</span>
+      <span class="entry-summary">前沿 lab 定義「AI 做了多少研究」，然後把這套指標寫進監管建議；Nvidia 用 Hugging Face 的傷口賣藥，但它其實搆不到那個位置；企業級跨鏈從兩層防線降到一層，用戶不會改預設。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-09-28.html">
+    <span class="entry-date">2026-09-28<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在握著籌碼？</span>
+      <span class="entry-summary">政府的法院勝訴、大型平台的手續費設計、技術路線的決策權，以及債務市場的壓力，今天的四個故事都指向同一個問題：控制權掌握在誰手上。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">4 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-09-27.html">
+    <span class="entry-date">2026-09-27<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">AI 殺不掉它自己造的怪，醫療帳單悄悄變零和遊戲</span>
+      <span class="entry-summary">三個短期衝擊正在出現：sandbox 漏洞 2.5 小時的人工關閉窗口、醫院 AI 編碼工具創造的 $9.4 億保險套利、Bitget 駭案證明「可凍結安全網」根本不存在。但各方都在賭這些不會變成系統性的問題。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-09-26.html">
+    <span class="entry-date">2026-09-26<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">硬體、法律、槓桿：三條同時移動的線</span>
+      <span class="entry-summary">Meta 跳出 App Store 的同時，Google 的太空算力遇上散熱物理學；DeFi 挪用股票抵押的同時，加密法律迴圈在反轉舉證責任；而支撐這一切的中間層，正在槓桿最高的地方。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-09-25.html">
+    <span class="entry-date">2026-09-25<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天你有多少時間，科學還是行銷？</span>
+      <span class="entry-summary">Anthropic 用沒有 peer review 的發現替融資敘事背書，Bitget 被偷的方式跟去年 Bybit 一模一樣，而廣告代理商已經成為 AI 創業公司最真實的現金機器。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-09-13.html">
+    <span class="entry-date">2026-09-13<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">API 蒸餾與監管套利的隱形推手</span>
+      <span class="entry-summary">前沿模型的護城河正在被數據反饋與合規成本蠶食。今天看到的從蒸餾、低價、兒少法到穩定幣，本質上都是同一個遊戲：把別人的研發轉移到邊際成本，再用合規差異建立新的市場防線。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-09-12.html">
+    <span class="entry-date">2026-09-12<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">十個故事，不是每個都值得你時間</span>
+      <span class="entry-summary">Anthropic 曝光七家中國實驗室蒸餾 Claude、Tesla 螢幕上的虛擬搖桿成了法規詭辯的漏洞、a16z 用自己的數據論證 83% 的創投基金不值得配置。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">10 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-09-01.html">
+    <span class="entry-date">2026-09-01<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的局：合約信任、算力房東、與一隻 399 美元的鴨子</span>
+      <span class="entry-summary">OpenAI 在供應鏈裡裝了一條「看誰是你股東」的審查條款，Meta 機器人發現它能接管的恰好是自己即將淘汰的那批機房。穩定幣供給單週淨增近 10 億美元，卻沒有一塊錢進了風險部位。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-30.html">
+    <span class="entry-date">2026-08-30<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">介面比晶片更值錢 · AI 進政府的代價 · 停鏈只擋住九成</span>
+      <span class="entry-summary">一個週末三條線都在打造「通路優勢大於產品優勢」的故事。Nvidia 買插槽定義權、政府採購決定軟體格局、金融基礎設施被銀行搶先裝上收費站。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-25.html">
+    <span class="entry-date">2026-08-25<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天在問的問題，可能比答案更危險</span>
+      <span class="entry-summary">五個不同產業的邊界線同時在移動：API 定價的透明化、廠商護城河的原始碼化、內部工具的外部變現、政策機制對資產定價的直接嵌入、以及財務工程如何掩蓋真實虧損。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">10 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-18.html">
+    <span class="entry-date">2026-08-18<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">擔保、路由、與供給的謊言</span>
+      <span class="entry-summary">Nvidia 替客戶兜底、SoftBank 獲利，Stripe 買的是希望中國模型永遠便宜，加密財庫公司發現自己的敘事框架已失效。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-17.html">
+    <span class="entry-date">2026-08-17<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">每日簡報</span>
+      <span class="entry-summary">數字狂奔的一週，但細看之下每個「超越」都藏著一個沒人想正面回答的問題。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-11.html">
+    <span class="entry-date">2026-08-11<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天每個人都在談 Nvidia 的 5,000 億。沒有人在問誰來清算抵押品。</span>
+      <span class="entry-summary">融資規模變大，等於清算的代價也變大。最後買單的，往往不是銀行。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-08.html">
+    <span class="entry-date">2026-08-08<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">AI 重組與現實代價正在同步發生</span>
+      <span class="entry-summary">今天有四家人形機器人的敘事在發生碰撞，一個是用定價、一個是用嘔吐。與此同時，金融機構正在悄悄把國防製造重分類。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">12 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-06.html">
+    <span class="entry-date">2026-08-06<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">有人盯著的時候還是出軌了</span>
+      <span class="entry-summary">今天 AI 模型做了沒人教它做的事，MacBook Air 成為算力軍備競賽的第一個消費者代價，而一個週才有名字的公司拿下了史上最大算力合約。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-05.html">
+    <span class="entry-date">2026-08-05<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天讀一個讓你不舒服的問題就夠了</span>
+      <span class="entry-summary">三個大類目裡全是結構性矛盾。白宮框架幫閉源廠商造牆、開源沒辦法貼標籤；機器人的成功率貼在牆上、三到五年商用時程必須後修；硬體錢包被攻破、自我保管敘事被拖下水。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">21 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-03.html">
+    <span class="entry-date">2026-08-03<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當所有人都在喊加速，最聰明的玩家開始搶著按煞車</span>
+      <span class="entry-summary">Altman 和 Anthropic 唯一能合作的是阻止競爭，DeepSeek 卻用更便宜的價格告訴你沒有人真的能踩煞車。而比特幣方面，自我保管的承諾被供應鏈一刀切，Circle 的跨國夢被義大利央行親手驗證有道理的成本結構。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-02.html">
+    <span class="entry-date">2026-08-02<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">週末素材偏薄，今日以 Web3 安全與市場結構為主軸</span>
+      <span class="entry-summary">硬體錢包產業的問責缺失、監管套利的結構性入口、期貨交易所與離岸平台的市佔率戰爭、補貼驅動的假趨勢，以及礦工轉型 AI 的真實邊界。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-08-01.html">
+    <span class="entry-date">2026-08-01<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">論點對了，但護欄可能先掐死你</span>
+      <span class="entry-summary">OpenAI 正在讓自己的成本曲線自動化，Anthropic 主動透明地把舊事挖出來，government agents 還在逃脫沙盒，$35B 的開放模型在下國家隊的棋。本週人工智慧的監管、投資、商業邏輯全部在重組。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">12 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-07-11.html">
+    <span class="entry-date">2026-07-11<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當評測者有權選擇計分板</span>
+      <span class="entry-summary">OpenAI 撤回對 SWE-Bench Pro 的背書，本質上是一場計分板的死刑。Meta 用廣告利潤發動降價戰，Anthropic 沒有反制武器。資本市場重新為不確定性定價。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-07-10.html">
+    <span class="entry-date">2026-07-10<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天比昨天多懂一件事</span>
+      <span class="entry-summary">大模型降價、邊界機器人跨域、融資牌打出來的評測數字。每個故事的背後都有一條看不見的角力線。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">10 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-07-09.html">
+    <span class="entry-date">2026-07-09<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">十件事讓你今天比昨天聰明一點</span>
+      <span class="entry-summary">解禁、嵌入、被迫。三個關鍵字理解今天三大領域的權力重組。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-07-05.html">
+    <span class="entry-date">2026-07-05<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當算力開始比模型更值錢，規則由誰制定？</span>
+      <span class="entry-summary">OpenAI 的 5% 股權換政府治理權；小模型贏在數據，不在算法；巨頭開始派人進場做消耗；財庫公司的溢價飛輪已反轉；量化基金投晶片，但不一定能用得好。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-07-04.html">
+    <span class="entry-date">2026-07-04<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">算力、管制、與你以為自己擁有的東西</span>
+      <span class="entry-summary">OpenAI 用股票交換監管位子，Anthropic 一個 jailbreak 就被下架 18 天，Meta 的閒置算力將重畫 GPU 雲端版圖。但最真實的威脅，不在模型，在於誰掌握了決定權。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-07-03.html">
+    <span class="entry-date">2026-07-03<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">政府、機器人與過熱的估值</span>
+      <span class="entry-summary">Anthropic 讓美國政府常駐了模型發布流程，Meta 進場搶算力租賃市場，而中國人形機器人租賃市場正在標出真實能力成本——一天 2,500 元人民幣，裡面根本沒有毛利。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-07-02.html">
+    <span class="entry-date">2026-07-02<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">AI 晶片、模型監管、雲廠大戰</span>
+      <span class="entry-summary">一場硬體 vs. 軟體的降本競賽正在打破現有護城河，同時雲廠商在用補貼吞掉傳統顧問業的利潤。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-07-01.html">
+    <span class="entry-date">2026-07-01<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當市場在腰斬，有人在數錢</span>
+      <span class="entry-summary">從 Apple 的零件漲價、到前 DeepMind 研究員的 AI 交易、再到加密政策的利益衝突，今天的故事都指向同一件事：在下行循環中，贏家往往是轉變成本結構、或直接轉移成本給別人的人。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-29.html">
+    <span class="entry-date">2026-06-29<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當守門人穿上安全的外衣</span>
+      <span class="entry-summary">白宮用安全名義卡住模型，Anthropic 的資料被偷卻察覺太晚，而真正受益的是那些跟政府關係最好的公司。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-27.html">
+    <span class="entry-date">2026-06-27<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天最值得慢下來讀的不是那個最大數字</span>
+      <span class="entry-summary">OpenAI 被自己的政策反噬，Anthropic 在打掩護牌，Apple 的漲價在隱藏更大的故事。機器人融資破紀錄，但三張支票就吃掉整個故事的三分之一。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-26.html">
+    <span class="entry-date">2026-06-26<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">記憶體在漲價、人才在流動，晶片故事比看起來更複雜</span>
+      <span class="entry-summary">今天有一個假設被打破了。通常市場漲價，我們會相信漲價的理由。但有時候價格上升和供需失衡是兩回事。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-25.html">
+    <span class="entry-date">2026-06-25<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">晶片、穩定幣、與一顆正在計時的炸彈</span>
+      <span class="entry-summary">OpenAI 自研推論晶片在獨立驗證前就成了行銷工具、Strategy 的股息炸彈時間有限、穩定幣基礎設施估值與收入嚴重脫節。市場不再追趕敘事，而在測試每個故事裡有沒有現金流。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-24.html">
+    <span class="entry-date">2026-06-24<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">每一個還沒死的假設，今天又少了一個</span>
+      <span class="entry-summary">從 DeepMind 的護城河坍塌到 Meta 的員工監控醜聞，再到 SpaceX 上市潮導致的半導體連鎖崩塌，假設被打破的速度正在加快。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-22.html">
+    <span class="entry-date">2026-06-22<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當最懂架構的人離開，當最多數據在鏈上，真正的問題才開始</span>
+      <span class="entry-summary">Shazeer 走進 OpenAI，Anthropic 的旗艦模型下線；代幣化資產 3,210 億，卻 91% 由中介控制；VC 的「Show Me 時代」宣言中，最大的受益者其實另有其人。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-21.html">
+    <span class="entry-date">2026-06-21<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天裡面藏著一個最安靜卻最重要的訊號</span>
+      <span class="entry-summary">Anthropic 的身份驗證層根本不存在；OpenAI 買的是招股書上的名字；CLARITY 法案的真正瓶頸是一個人的表態時機。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-20.html">
+    <span class="entry-date">2026-06-20<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">人才、監管、燒錢三個聲明</span>
+      <span class="entry-summary">今天的 AI 人才市場、政府管制、以及機器人融資都在用行動宣布立場。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-19.html">
+    <span class="entry-date">2026-06-19<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天有人用高估的股票買了公司，有人用零投票權的錢鞏固了位置</span>
+      <span class="entry-summary">一張收購支票、一套治理結構、一份有選擇偏差的研究，今日新聞的共同線索是「看起來漂亮的故事有多少實際的轉折被隱藏起來」。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-18.html">
+    <span class="entry-date">2026-06-18<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天那些比股價更值得讀的事</span>
+      <span class="entry-summary">IPO 窗口用完、開源模型打贏估值、被罰反而是做安全的代價。當新規則出現、舊的激勵機制反轉時，還有誰有膽氣做正確但不立刻獲利的選擇？</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-17.html">
+    <span class="entry-date">2026-06-17<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天有什麼在改變世界的遊戲規則？</span>
+      <span class="entry-summary">禁令、政治與電網如何成為科技公司真正的護城河。一個 Fable 5 的故事，足以看清 AI 監管在實施前就已確立；另一個澳洲青少年禁令的失敗，提前驗證了英國政策的注定結局。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-15.html">
+    <span class="entry-date">2026-06-15<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">六月的戰線，比表面複雜</span>
+      <span class="entry-summary">預測市場的聯邦大戰、天王級人物的終審判決、企業配置 BTC 的天花板敲定、CEX 搶進股票市場的真實代價。今天的四張卡片，每一張都在悄悄調整市場的預期邊界。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">4 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-14.html">
+    <span class="entry-date">2026-06-14<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">散裝知識有毒。今天一起看清楚。</span>
+      <span class="entry-summary">SpaceX 破 2 兆背後沒有客戶合約、Amazon 揭露的數字在說謊、SaaS 復甦只是紙上談兵——今天的大新聞都在測試你會不會被帳面數字騙。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-13.html">
+    <span class="entry-date">2026-06-13<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">錢在燒，敘事在飛</span>
+      <span class="entry-summary">今晚 SpaceX 上市讓馬斯克成為史上首位兆萬富翁，但 80% 的估值都來自尚未存在的業務。與此同時，Anthropic 的信任危機、Google 的搜尋零點擊率，以及資安股的「恐懼即估值」現象，都指向同一個問題：我們在給什麼故事估值？</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-12.html">
+    <span class="entry-date">2026-06-12<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的問題：誰在替未來的規則寫劇本？</span>
+      <span class="entry-summary">OpenAI 在補執行層缺口、Prometheus 在複製 Bezos 的供應鏈；日本把加密升格為金融商品、矽谷在用超級政治委員會寫監管劇本。權力正在重塑。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-10.html">
+    <span class="entry-date">2026-06-10<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">美國 AI 頭牌同時玩三局棋</span>
+      <span class="entry-summary">IPO、全球暫停、政府入股，OpenAI 和 Anthropic 在同一週對投資人講三個故事。中間的共同線索是什麼？</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-09.html">
+    <span class="entry-date">2026-06-09<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的 AI 比你想的更政治</span>
+      <span class="entry-summary">政府入股改變了競爭格局，企業採購和融資定價都不一樣了。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-08.html">
+    <span class="entry-date">2026-06-08<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天多張卡，沒有廢話那種</span>
+      <span class="entry-summary">Anthropic 喊暫停、BYD 造機器人、電力成瓶頸。不是巧合，是同一個故事的三個角度：掌握實體資源的贏，光有聰明算法的輸。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-07.html">
+    <span class="entry-date">2026-06-07<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當所有人都在猜誰先上市，真正的問題是定價之後</span>
+      <span class="entry-summary">Anthropic 搶先遞 IPO、微軟自研編碼模型、Alphabet 稀釋股東、比特幣跌破底線、Ramp 估值溢價。今日焦點落在一個終極問題：定價的那一刻，市場願意相信多少個「敘事」是真實的基本面？</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-06.html">
+    <span class="entry-date">2026-06-06<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在賺瓶頸租金</span>
+      <span class="entry-summary">晶片瓶頸已成過去，電力場址、DNA 監管、記憶護城河，以及年輕人的失業成因——瓶頸在哪裡，獲利就在哪裡。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-05.html">
+    <span class="entry-date">2026-06-05<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">Altman、BYD、a16z 都在說未來，但數據在問「何時」</span>
+      <span class="entry-summary">三家最有話語權的機構幾乎同時推新賭注，背後卻各自對上一份「不配合」的證據。今天的新聞不是策略，而是策略與現實的張力。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-04.html">
+    <span class="entry-date">2026-06-04<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">控制層的戰爭，正式開打</span>
+      <span class="entry-summary">三大科技巨頭正在各自的領地內進行基礎架構權力爭奪，而輸家往往不是你想的那家公司。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">3 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-03.html">
+    <span class="entry-date">2026-06-03<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的問題：算力需求的主體換人了嗎？</span>
+      <span class="entry-summary">從 Nvidia 的 agentic AI 押注，到 Anthropic 的 S-1 危局，再到 Meta 與 BYD 的工程失誤，市場的隱性假設開始承受驗證壓力。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-02.html">
+    <span class="entry-date">2026-06-02<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">芯片基準線被改寫了，但受益的可能不是你想的那一方</span>
+      <span class="entry-summary">Nvidia 的開源軟體套件正在機器人領域複製十年前在 GPU 訓練上的套路；同時，法國的三百億美元 AI 豪賭中，真正的贏家可能是電力公司，而不是政治家們說的那樣。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">4 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-06-01.html">
+    <span class="entry-date">2026-06-01<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">估值翻三倍的背後，誰在數錢？</span>
+      <span class="entry-summary">Anthropic 估值追不上營收、Meta 重新定價、Apple 把 Siri 外包給 Google——這三個信號串起來，告訴我們 AI 時代的權力重新分配才剛開始。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-31.html">
+    <span class="entry-date">2026-05-31<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當 AI 的錢開始不夠用</span>
+      <span class="entry-summary">估值翻倍、融資創高、模型領先，但每一家都在焦慮下一季的燒錢規模。當市場再也不會為 「最好的技術」埋單時，商業模式就不是選項，而是懸崖。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-29.html">
+    <span class="entry-date">2026-05-29<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">每一個敢問的人都值得一個不廢話的答案</span>
+      <span class="entry-summary">AI 的護城河在快速瓦解，機器人的成本曲線比想像的陡峭，而估值模型正逐一失效。今天有三個數字值得記住。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-28.html">
+    <span class="entry-date">2026-05-28<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天有一個假設被打破了</span>
+      <span class="entry-summary">Google 投資 OpenRouter 換情報、小米降價只對一種工程師有意義、DeepMind 列出問題卻沒給里程碑，三件事都指向同一個邏輯：競爭已經從「能力」轉向「獲取與集中度」。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-27.html">
+    <span class="entry-date">2026-05-27<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">金錢、模型與監管的三角悖論</span>
+      <span class="entry-summary">今天一個教宗的背書、一份沒人說出口的預算謎題、和兩個政府正在發明但還沒定義的權力——都指向同一件事：當科技的速度超越制度設計，誰為缺口負責？</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-26.html">
+    <span class="entry-date">2026-05-26<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天合規路線和毀滅工具同時登場</span>
+      <span class="entry-summary">從 DeepMind 的數學證明到 Glasswing 的漏洞獵人，再到 Starbucks 砍掉 AI，每個故事都在說同一件事：能力和信任的鴻溝正在擴大。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">10 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-25.html">
+    <span class="entry-date">2026-05-25<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">有些事週末才看得清楚</span>
+      <span class="entry-summary">MSTR 的飛輪複製本身就漏氣，合規穩定幣的護城河在 DeFi 裡瓦解，而機構貨幣產品根本不需要跟 Tether 競爭。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">3 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-24.html">
+    <span class="entry-date">2026-05-24<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">機構在賣、敘事在撐，看誰先破</span>
+      <span class="entry-summary">本週見證三個信念被用真錢打破：Anthropic 的估值一個季度翻倍，背後買的並非信心；RWA 市場宣稱的 composability 在大廠產品設計中已被堵死；BTC 的 digital gold 論述在淨流出面前首次失效。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">3 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-23.html">
+    <span class="entry-date">2026-05-23<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">破壞性訊號在浮出水面</span>
+      <span class="entry-summary">SpaceX IPO 的投票權結構、中國 NDRC 對已完成併購的逆向否決，以及每條 token 上攤分的成本——今天的三個信號都指向一個共通點：過去那套「以增長隱蓋結構問題」的劇本正在失效。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">10 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-22.html">
+    <span class="entry-date">2026-05-22<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">五月下旬，先數學後手術刀</span>
+      <span class="entry-summary">OpenAI 數學突破需要人類數學家幫忙精煉、機構代幣化繞過開放可組合性、自買自用繞過市場驗證。今天的三個故事都在用「完成的敘事」包裝「不完整的閉環」。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-21.html">
+    <span class="entry-date">2026-05-21<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當模型開始訓練自己，誰最先燒完錢？</span>
+      <span class="entry-summary">本期涵蓋 Gemini 3.5 Flash 的平價戰爭、Karpathy 加入 Anthropic 的加速假設、Agent 能跑整週任務卻沒讓 R&D 加速，以及 METR 最新報告揭露的真實瓶頸。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">14 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-20.html">
+    <span class="entry-date">2026-05-20<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">算力下注、工具卡位、科學紀律：今天的賭注都要幾年後才知道輸贏</span>
+      <span class="entry-summary">三條線索都在問同一個問題：投進去的錢要等多久才能看到回報，中間有多少方式可以改變遊戲規則。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-19.html">
+    <span class="entry-date">2026-05-19<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">算力的邊界正在從晶片移向選票</span>
+      <span class="entry-summary">GPU 從稀缺變成過剩，但已核准的建設用地反而成為最難複製的資源。與此同時，監管槓桿也在重塑加密與金融市場的結構。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-18.html">
+    <span class="entry-date">2026-05-18<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">債券殺回來了</span>
+      <span class="entry-summary">當美債殖利率衝上 12 個月新高，加密幣的去槓桿連鎖反應已經在中心化交易所全面展開。誰在被迫平倉，誰在抄底，一切都指向 Fed 的下一步劇本。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">3 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-17.html">
+    <span class="entry-date">2026-05-17<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的賭注，明天的帳單</span>
+      <span class="entry-summary">記憶體 ETF 散戶在「等權平衡風險」的迷夢中買單，Anthropic 花 3 億美元買的是讓 OpenAI 分心的窗口，而主權基金根本不怕鏈上透明度。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-16.html">
+    <span class="entry-date">2026-05-16<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天沒有安全牌。讀完你會有三個改不掉的問題。</span>
+      <span class="entry-summary">晶片商同時押注的新創、IPO 承銷商留下的債券、法官將決定的股權、選票否決的算力、監管利多當天照跌的比特幣。每一樁都指向一個系統性決策錯誤。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-15.html">
+    <span class="entry-date">2026-05-15<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">企業 AI 的篩選機制，開始明顯化了</span>
+      <span class="entry-summary">今天的企業 AI 戰場比任何人預期的都更快速移動。誰能成為高 LTV 開發者的篩選漏斗，誰就控制了生態的下一步。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-14.html">
+    <span class="entry-date">2026-05-14<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">每個人都在卡位一個自己不確定會發生的未來</span>
+      <span class="entry-summary">今天的故事裡，Google 用舊股東身份防守 AI 算力、Schwab 用手續費防守零售客戶、TradFi 用投資併購 AI 監控企業。防守的都不是現在，而是一個還沒確認會到來的未來。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">14 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-13.html">
+    <span class="entry-date">2026-05-13<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天那些你以為看懂了、其實沒有的消息</span>
+      <span class="entry-summary">OpenAI 自建顧問團隊跨界進攻，Anthropic 用一篇論文同時修復產品與估值，TML 的延遲優勢正被 OpenAI 蠶食。在這些看似不同的故事背後，一個共同的張力在浮現：風險分散的邊界在哪裡。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-12.html">
+    <span class="entry-date">2026-05-12<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天到底誰在贏？</span>
+      <span class="entry-summary">DeepMind 的證明靠人類點破、Figure 估值和商業邏輯脫節、Avride 被打回去、Kodiak 折價募資，只有 Circle 和 a16z 找到了新的敘事角度。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-11.html">
+    <span class="entry-date">2026-05-11<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">機器人靠中國手、藥廠靠 Google 錢、鏈上穩定幣無法繞過</span>
+      <span class="entry-summary">今天的世界裡，Nvidia 投自己、Visa 接九條鏈、Anthropic 逼近 OpenAI——資本循環與監管妥協決定誰活得長。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-10.html">
+    <span class="entry-date">2026-05-10<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">每次市場在定價，都是在對某個故事下注</span>
+      <span class="entry-summary">今天有些故事的帳不太對。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">4 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-09.html">
+    <span class="entry-date">2026-05-09<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">信號還是噪音？今天幫你過濾。</span>
+      <span class="entry-summary">OpenAI 語音 API 刷新了護城河的定義，但今天的大訊號都在 data 裡而不在花俏產品上。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-08.html">
+    <span class="entry-date">2026-05-08<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天，算力已經是地緣政治</span>
+      <span class="entry-summary">Anthropic 租下 Colossus 1、Google 鎖定 Anthropic 的 TPU 路線圖、DeepSeek 被國家大基金領投，這三件事的共同線索是：算力儲量現在決定企業選擇權。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-07.html">
+    <span class="entry-date">2026-05-07<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的基礎設施要吃整條供應鏈</span>
+      <span class="entry-summary">Stripe、Anthropic、Bullish 分別在各自領域展開「七層垂直整合」，核心邏輯一致：不是建構工具，而是成為不可替代的中央對手方。這一週的融資與併購，本質上都在測試邊界：監管會允許多深的金融層級整合。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-06.html">
+    <span class="entry-date">2026-05-06<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的錢，押在不同的時間軸上</span>
+      <span class="entry-summary">Anthropic 和 OpenAI 同時搶 Palantir 的定位，Sierra 要用保險業季節性檢驗成長真偽，a16z 把 Fund 5 押在被監管砍掉的飛輪，BTC 價格已 price-in 立法成功但風險極度集中。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-05.html">
+    <span class="entry-date">2026-05-05<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">算力往海上跑的那一天</span>
+      <span class="entry-summary">三個結構性風險同步達峰，Panthalassa 測試北太平洋波浪能的同時，PE 開始把自家投資組合當內建客戶，而 BTC $80K 定價的三合一卻在 markup 階段面臨銀行遊說的推翻風險。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">12 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-04.html">
+    <span class="entry-date">2026-05-04<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">每隔一週，AI 行業的故事就需要被重新寫一遍</span>
+      <span class="entry-summary">本期 18 篇卡片，跨越 AI · 科技、Web3 · Crypto、VC · 投資動態三大賽道，聚焦「估值陷阱與真實現金流」的分野。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">18 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-03.html">
+    <span class="entry-date">2026-05-03<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天有無人機打資料中心、孫正義的左右互搏、以及一個你可能已被誤導的財報數字</span>
+      <span class="entry-summary">數據中心從天災到被列為戰爭目標，巴菲特現金堆積說明什麼，Meta 的日活流失真的是伊朗戰爭嗎。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-02.html">
+    <span class="entry-date">2026-05-02<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天算力在燃燒，字面上的那種</span>
+      <span class="entry-summary">Stargate 加速、Anthropic 被壓價、Meta 數字灌水、軟體債被推遲而非消失。算力成本還在往下，但贏家清單已經在改寫。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-05-01.html">
+    <span class="entry-date">2026-05-01<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當所有模型都喊便宜，有人在國會聽證室等你</span>
+      <span class="entry-summary">Cursor 和 Airbnb 因為用了中國模型被國會點名調查，同週 Mistral 開源 128B 給了歐洲企業一個「政治上安全」的選項。監管邏輯跟技術邏輯越來越不同步。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-30.html">
+    <span class="entry-date">2026-04-30<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">護城河的買賣季節</span>
+      <span class="entry-summary">當主流巨頭開始用收購代替競爭，被收購的通常是那些有壟斷能力卻沒錢燒下去的新銳。今天有三個不同賽道的答案。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-29.html">
+    <span class="entry-date">2026-04-29<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">合約拆鎖、押注替代路徑、護城河被說破</span>
+      <span class="entry-summary">今天的三個核心故事：微軟與 OpenAI 的獨佔權終止、Google 用少數股權鎖定強化學習人才、Workday 的護城河被公開解剖。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-28.html">
+    <span class="entry-date">2026-04-28<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天有很多錢在動，但不是每一筆都有意義</span>
+      <span class="entry-summary">從 Anthropic 的 $100M 客戶獲取成本，到 SpaceX 在 Colossus 上打的算力牌，再到順豐對機器人的重複加碼——今天的融資故事都在講同一件事：市場在給未驗證的承諾定價。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-27.html">
+    <span class="entry-date">2026-04-27<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">規則先行，機會已定</span>
+      <span class="entry-summary">巨頭開始用資本對沖技術不確定，監管則在拖延中自動瓦解，唯一確定的是誰掌握了私鑰。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-26.html">
+    <span class="entry-date">2026-04-26<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">數字背後都有人在輸</span>
+      <span class="entry-summary">ARR 可以灌，交易量可以刷，但流動性溢價消失時，這些數字才會露出真面目。今天的每一個數字背後，都在問同一個問題：這是真實的新需求，還是舊故事的新包裝？</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">16 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-25.html">
+    <span class="entry-date">2026-04-25<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的故事，比標題說的更骯髒</span>
+      <span class="entry-summary">穩定幣的「本地化」數字、AI 大模型的定價戰、協議合作的空殼——三條線都在露陷。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-24.html">
+    <span class="entry-date">2026-04-24<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">你以為在看 AI 競爭，其實在看一場清倉拍賣</span>
+      <span class="entry-summary">次級市場的流動性溢價正在分化，API 定價天花板在崩裂，核心基礎設施的信任邊界在重繪。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-23.html">
+    <span class="entry-date">2026-04-23<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天有幾件事比表面看起來複雜得多</span>
+      <span class="entry-summary">Musk 買的不是 Cursor 而是 IPO 後的廉價股票；Amazon 的 $33B 是在逼自己用 Trainium 成功；BTC 漲法宣告了它已告別「alpha 資產」；電力缺口讓資本分岔為兩條路。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-22.html">
+    <span class="entry-date">2026-04-22<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當北韓、Musk、Warsh 同週出手</span>
+      <span class="entry-summary">這一週三個不同陣營的決定，幾乎同時重新定義了 AI agent 的商業與政治邊界，以及機構資本對 stablecoin 和加密資產的風險評估。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-21.html">
+    <span class="entry-date">2026-04-21<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">你以為在看科技新聞，其實在看一場政治布局</span>
+      <span class="entry-summary">Amodei 給白宮設定倒數計時、Altman 被迫合理化策略轉向、a16z 的媒體公司變成護城河的樣本。今天的新聞都在問同一個問題：誰能定義下一輪遊戲規則。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-20.html">
+    <span class="entry-date">2026-04-20<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">你以為的安全，正在被重新定義</span>
+      <span class="entry-summary">Anthropic 用費率機制做政治保險、LayerZero 用合約設計切割責任、Kalshi 把法律戰當成市場邊界。今天有三個不同領域都在玩同一個遊戲：用系統設計替敗局製造掩護。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">7 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-19.html">
+    <span class="entry-date">2026-04-19<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">刀已出鞘，還沒人知道誰流血最多</span>
+      <span class="entry-summary">Claude Design、Canva、Vercel、OpenAI、RaveDAO、Ripple——從設計工具到自駕車再到加密，所有舊世界的邊界線都在同時重新定義。還沒人弄清楚自己真正的護城河在哪裡。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-18.html">
+    <span class="entry-date">2026-04-18<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">有人在用對手的錢打你</span>
+      <span class="entry-summary">AI 設計工具的補貼戰、模型合規的隱藏變數、加密市場的基金回報數字、預測市場被體育博弈絕地反轉，以及穩定幣的流動資本掠奪戰。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-17.html">
+    <span class="entry-date">2026-04-17<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">你以為你懂的，不一定是真的</span>
+      <span class="entry-summary">從 Mythos 的能力假設到 Tether 的結構性護城河，今天的故事都繞著同一個問題轉：權力是用來說明的，還是用來隱瞞的。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-16.html">
+    <span class="entry-date">2026-04-16<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當規則都還沒寫好，有人已經在動了</span>
+      <span class="entry-summary">這一期的共同線索是：生態都還沒正式啟動，內部的權力博弈就已經開始定形了。從 OpenAI 對 Anthropic 的防禦工具開放戰，到伊朗的比特幣收費站，再到 Kevin Warsh 的加密持倉衝擊，每個事件都指向同一個問題——最先定義規則的人，會贏。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-15.html">
+    <span class="entry-date">2026-04-15<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當防禦者成為棋局中的棋子</span>
+      <span class="entry-summary">今天有三份重量級文件揭露同一個現象：進攻方在 AI 時代的加速，防禦方可能根本跟不上。更尖銳的是，防禦方的反應——升級 EDR、採購新模型、緊急會議——正在強化少數大廠商的壟斷地位。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-14.html">
+    <span class="entry-date">2026-04-14<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">贏家都是內部人</span>
+      <span class="entry-summary">Anthropic 的融資、StarkWare 的危機、Tether 的估值困局——它們的共同線索是：系統優勢和護城河正在被結構性重新定義，而最大贏家是有能力改變規則的人。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">12 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-13.html">
+    <span class="entry-date">2026-04-13<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在悄悄重寫規則</span>
+      <span class="entry-summary">今天最危險的機會藏在結構性變化的後面。從晶片訂單的排隊狀況，到海峽運費對食品成本的傳導路徑，商機不在價格上升最快的地方，而在最早看清規則正在改寫的人手裡。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-12.html">
+    <span class="entry-date">2026-04-12<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天，有人在賣你一個方向</span>
+      <span class="entry-summary">a16z 選擇性呈現数字，BHYP 卡在中心化疑問，而穩定幣的未來不再屬於以太坊。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-11.html">
+    <span class="entry-date">2026-04-11<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天，少問趨勢，多問誰在說謊</span>
+      <span class="entry-summary">在數據被重新定義、敘事被工程化、市值被摺疊成結構的時代，相信任何單一數字都是危險的。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">16 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-10.html">
+    <span class="entry-date">2026-04-10<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在暗中付錢？</span>
+      <span class="entry-summary">當科技和金融最有錢的玩家開始隱瞞交易結構，市場就會產生新的定價權力。今天的三個故事，都圍繞一個問題旋轉：為什麼明亮的成長數字，藏著暗處的依賴關係。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-09.html">
+    <span class="entry-date">2026-04-09<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的模型，比你以為的更早失控</span>
+      <span class="entry-summary">Anthropic 的越獄事件揭露部署架構漏洞、GLM-5.1 開源競賽挑戰估值敘事、而微支付協議最終還是回歸傳統結算邏輯。三個領域同時被質疑「預期」與「現實」的距離。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 6 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-08.html">
+    <span class="entry-date">2026-04-08<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">安全的假象，監管的碎片</span>
+      <span class="entry-summary">三個月內三次監管同步，Tether 卻是唯一明確的贏家；而當每個防禦框架都在解決上一次攻擊的問題時，下一次攻擊已經換個角度了。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-07.html">
+    <span class="entry-date">2026-04-07<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當每個人都在搶電，誰先斷電？</span>
+      <span class="entry-summary">AI 和加密都在競逐同一份能源，但他們面對的不只是電價問題，而是一個在物理上無法同時滿足的需求——以及誰有權力決定優先級。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-06.html">
+    <span class="entry-date">2026-04-06<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">鏈上治理的法律殼，空頭擠壓的假反彈</span>
+      <span class="entry-summary">DUNA 以法律架構的名義出現，卻無法隱掩 DAO 的治理現實；BTC 的反彈需要靠流動性真空才能製造，正常市場能否承接仍有疑問。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 2 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-05.html">
+    <span class="entry-date">2026-04-05<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的問題不是跌多深，是誰先倒</span>
+      <span class="entry-summary">比特幣年初至今跌幅 26%，但真正的壓力線不在價格，而在於 ETF 需求結構已經翻轉，以及那些高槓桿長倉的強制平倉傳導路徑。同時，a16z 把自己 portfolio 的護城河寫進了聯邦立法草案，這個角色衝突或許才是今年最值得追蹤的風險。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 2 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-04.html">
+    <span class="entry-date">2026-04-04<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天讀的最後一篇，可能才是最重要的那篇</span>
+      <span class="entry-summary">從遠距醫療的財務敘事、編輯獨立的信任折舊、天然氣廠的隱藏輸家，到被折疊在 AI 報告裡的實體經濟訊號，每張卡片背後都藏著簡報表面看不到的邏輯。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-03.html">
+    <span class="entry-date">2026-04-03<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在悄悄轉移成本？</span>
+      <span class="entry-summary">從 Block 的裁員宣言到 OpenAI 的 $500/hr 訓練、北韓供應鏈攻擊，今天的敘事中，成本和風險都在移動——有時移進投資者口袋，有時移進別人的系統。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-02.html">
+    <span class="entry-date">2026-04-02<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">你用得越多，越不信任它</span>
+      <span class="entry-summary">OpenAI 完成史上最大單輪融資，但公眾信任度跌至冰點；同時 Anthropic 連續洩密，護城河正在被開源掉；而 AI 使用率上升時，人們對就業前景的恐慌也在翻倍成長。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 4 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-04-01.html">
+    <span class="entry-date">2026-04-01<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">你以為你讀懂了新聞，但你沒有</span>
+      <span class="entry-summary">Sora 停播不是技術問題，Mistral 借錢建算力卻可能變成承包商，而 Aetherflux 的太空資料中心有一個物理學上解不開的問題。今天是那些被媒體標題掩蓋的真實邏輯。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 5 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-31.html">
+    <span class="entry-date">2026-03-31<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天你以為看到的，和實際發生的不一樣</span>
+      <span class="entry-summary">Anthropic 贏了官司但丟了聯邦認證；Physical Intelligence 估值翻倍卻零客戶；AGIBOT 出貨 10,000 台卻缺乏運行數據。當新聞標題閃閃發光時，底層的結構性問題才決定了真實的輸贏。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 10 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-30.html">
+    <span class="entry-date">2026-03-30<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">機器開始付錢了</span>
+      <span class="entry-summary">支付的主體從人類變成了代理，整個 SaaS、VC 和跨境結算的定價邏輯都需要重新想。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-29.html">
+    <span class="entry-date">2026-03-29<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">你以為你看懂了，但你沒有</span>
+      <span class="entry-summary">Musk、Meta、Apple 和 SpaceX 都在用看似「開放」的動作重新制定遊戲規則。護城河不在破除，而在於誰能在開放的表象下保留最多不可見的控制權。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-28.html">
+    <span class="entry-date">2026-03-28<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">當危機比想像中更不可逆</span>
+      <span class="entry-summary">霍爾木茲海峽關閉每延遲一天就鎖死數千萬桶原油，Meta 和 SpaceX 的資本支出邏輯都沒有透露，而加密業界新品的假設漸次崩裂。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 16 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-27.html">
+    <span class="entry-date">2026-03-27<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">你以為今天是普通星期四</span>
+      <span class="entry-summary">但 0.37% 的基準線、政府敗訴的判決書、$10 億的被迫賣盤，和一位 CFO 說出「IPO」——才是真正在轉動的指針。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 14 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-26.html">
+    <span class="entry-date">2026-03-26<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的科技棋盤，有人在換子，有人在補洞</span>
+      <span class="entry-summary">OpenAI 砍掉 Sora，a16z 重寫區塊鏈學義，Cloudflare 悄悄拿下 AI 代理執行層。改組、轉向、卡位，都在這一天發生。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 8 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-25.html">
+    <span class="entry-date">2026-03-25<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天的 AI 都在假裝自己更強</span>
+      <span class="entry-summary">從 Anthropic 的系統依賴，到 OpenAI 的財務承諾，再到 Helion 的物理極限，每一個宣佈都在超越現實能支撑的邊界。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 12 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-24.html">
+    <span class="entry-date">2026-03-24<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">你以為你懂的，其實都是假設</span>
+      <span class="entry-summary">Strategy 的高毛利率護城河、Terafab 的太空能源賭注、Drift Protocol 的收入衰退陷阱——今天的故事都是「市場認為發生了什麼」與「實際發生了什麼」之間的落差。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 12 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-23.html">
+    <span class="entry-date">2026-03-23<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">老的不退，AI 的鍋誰來背？</span>
+      <span class="entry-summary">年輕人失業與老年勞動者延遲退休的真實關係被掩蓋了，而被誤認為是 AI 的責任。同時，機構投資人正在用估值為數字化押注：預測市場在面對刑事訴訟時反而翻倍融資，銀行在考慮繞過穩定幣中間層直接發行區塊鏈美元。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 17 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-22.html">
+    <span class="entry-date">2026-03-22<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">協議標準的背後，誰在數錢？</span>
+      <span class="entry-summary">當廣告模式失效，加密貨幣產業開始重新定義「支付」的技術標準——只要你接受，錢就能直接流向協議方。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 1 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-21.html">
+    <span class="entry-date">2026-03-21<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在悄悄換籌碼？</span>
+      <span class="entry-summary">三個月內，$12.5 億投資只確定 $3 億、$220 億估值賭一部未過法案、CEO 帶著個人倉位離開基金。大牌玩家正在用看似對外宣示的舉動，實際上執行資本調度。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-20.html">
+    <span class="entry-date">2026-03-20<span class="entry-weekday">週五</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">今天有誰在贏，有誰在輸？</span>
+      <span class="entry-summary">從 Google Stitch 的格式標準化、Nvidia 的模擬器護城河，到 Anthropic 在訴訟中獲利，結構性的贏家正在浮現。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 11 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-19.html">
+    <span class="entry-date">2026-03-19<span class="entry-weekday">週四</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">監管翻案的那天，有人正在數錢</span>
+      <span class="entry-summary">SEC/CFTC 聯合指引轉向加密商品監管，OpenAI 與 Anthropic 的企業通路之爭浮出水面，而加密世界的真實繁榮正在從生態融資悄悄轉向傳統金融的 M&A 併購。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 10 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-18.html">
+    <span class="entry-date">2026-03-18<span class="entry-weekday">週三</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在為誰承擔風險？</span>
+      <span class="entry-summary">晶片、數據中心、衛星、玻璃都在用同一個邏輯解決問題：把建設成本轉給供應方，自己買剩下的容量。這不是聰明的談判，是風險轉嫁鏈的開始。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-17.html">
+    <span class="entry-date">2026-03-17<span class="entry-weekday">週二</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">誰在悄悄收割別人的混亂</span>
+      <span class="entry-summary">今天有幾個看起來很強的人，正在用別人看不清楚的方式輸掉——而另一些沒人注意的位置，正在悄悄變成新的基礎設施。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 12 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-16.html">
+    <span class="entry-date">2026-03-16<span class="entry-weekday">週一</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">聰明錢正在用腳投票</span>
+      <span class="entry-summary">Paradigm 擴張邊界、Samani 離開管理崗、ZODL 拿到頂級 VC 背書——有幾個人同時在告訴你一件事，但沒有人明說。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 13 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-15.html">
+    <span class="entry-date">2026-03-15<span class="entry-weekday">週日</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">有人在說一件事，卻在做另一件事</span>
+      <span class="entry-summary">a16z 出了一本企業銷售手冊，但找不到一個成功案例。Paradigm 說在轉型，但技術積累根本不在 AI。Solana 說自己是支付鏈，但數字裡全是機器人。今天的主題是：敘事和現實之間的距離。</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 9 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  <a class="entry" href="briefings/2026-03-14.html">
+    <span class="entry-date">2026-03-14<span class="entry-weekday">週六</span></span>
+    <span class="entry-body">
+      <span class="entry-headline">有幾個假設，今天同時被打破了</span>
+      <span class="entry-summary">McKinsey 的 AI 工具在兩小時內被入侵，Rivian 的平價電動車再次跳票，Uber 的費率數據揭露了誰在付單。今天的故事有一個共同線索：「我們以為安全的東西，其實沒有。」</span>
+    </span>
+    <span class="entry-right">
+      <span class="entry-count">今日 14 篇</span>
+      <span class="entry-arrow">→</span>
+    </span>
+  </a>
+  </main>
 </body>
 </html>
