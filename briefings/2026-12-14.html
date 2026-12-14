@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Daily Dose of News — 2026-12-14</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg:           #fafaf8;
+  --surface:      #ffffff;
+  --ink:          #111111;
+  --ink-body:     #2a2a2a;
+  --ink-muted:    #6b6b6b;
+  --ink-faint:    #a0a0a0;
+  --rule:         #e0e0e0;
+  --rule-light:   #eeeeee;
+  --accent:       #c4841d;
+  --accent-soft:  #f5ead6;
+  --accent-text:  #8a5c10;
+  --insight-bg:   #f7f5f0;
+  --insight-rule: #c4841d;
+  --thought-bg:   #f0f4f8;
+  --thought-accent: #4a6fa5;
+  --thought-text: #2c3e5a;
+  --tag-ai:       #1a7a4c;
+  --tag-ai-bg:    #e6f4ed;
+  --tag-web3:     #4a5ba8;
+  --tag-web3-bg:  #e8eaf6;
+  --tag-vc:       #a84a4a;
+  --tag-vc-bg:    #f6e8e8;
+  --signal-bg:    #fffbf0;
+  --signal-border:#e8c862;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:           #0e0e0c;
+    --surface:      #1a1a18;
+    --ink:          #ececec;
+    --ink-body:     #c8c8c0;
+    --ink-muted:    #808078;
+    --ink-faint:    #505050;
+    --rule:         #2a2a28;
+    --rule-light:   #1f1f1d;
+    --accent:       #d4a03a;
+    --accent-soft:  #2a2418;
+    --accent-text:  #d4a03a;
+    --insight-bg:   #16150f;
+    --insight-rule: #d4a03a;
+    --thought-bg:   #12161c;
+    --thought-accent: #6a8ec8;
+    --thought-text: #8aaccf;
+    --tag-ai:       #5cb88a;
+    --tag-ai-bg:    #14241c;
+    --tag-web3:     #7a8ad8;
+    --tag-web3-bg:  #181a28;
+    --tag-vc:       #d87a7a;
+    --tag-vc-bg:    #281818;
+    --signal-bg:    #1c1a10;
+    --signal-border:#8a7530;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 32px 120px;
+  font-family: 'Noto Sans TC', -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#progress-bar {
+  position: fixed; top: 0; left: 0;
+  height: 2px; width: 0%;
+  background: var(--accent);
+  z-index: 100;
+  transition: width .08s linear;
+}
+
+#back-top {
+  position: fixed; bottom: 32px; right: 32px;
+  width: 40px; height: 40px;
+  background: var(--ink);
+  border: none; border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s, transform .2s;
+  color: var(--bg);
+  font-size: 16px; font-weight: 500;
+  z-index: 99;
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+}
+#back-top.visible { opacity: 1; pointer-events: auto; }
+#back-top:hover { transform: translateY(-2px); }
+
+.header {
+  padding: 72px 0 48px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 48px;
+}
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.header-date {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.header-count {
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.header h1 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+}
+.header-lede {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.85;
+  max-width: 600px;
+}
+
+.toc {
+  margin-bottom: 56px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.toc-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 16px;
+}
+.toc-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+.toc-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toc-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.toc-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+.toc-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+.toc-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+.toc-list a {
+  font-size: 13px;
+  color: var(--ink-body);
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color .15s;
+}
+.toc-list a:hover { color: var(--accent); }
+
+.section-block { margin-bottom: 72px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.section-label {
+  font-family: 'Libre Bodoni', serif;
+  font-size: 13px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-faint);
+  letter-spacing: .04em;
+}
+.section-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.section-count {
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: .06em;
+}
+
+.article {
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--rule-light);
+  scroll-margin-top: 24px;
+}
+.article:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.article-source {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.article-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+.article-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+.article-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+.article-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+.article h3 {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(20px, 3.5vw, 24px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  margin-bottom: 20px;
+}
+
+.key-signal {
+  background: var(--signal-bg);
+  border: 1px solid var(--signal-border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.key-signal-icon {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  background: var(--signal-border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  margin-top: 1px;
+}
+.key-signal-text {
+  font-size: 13px;
+  color: var(--accent-text);
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+.context-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+.factual-context {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 14px;
+  color: var(--ink-body);
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.insight {
+  background: var(--insight-bg);
+  border-left: 3px solid var(--insight-rule);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  border-radius: 0 6px 6px 0;
+}
+.insight-label {
+  font-family: 'Libre Bodoni', serif;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: .04em;
+  margin-bottom: 12px;
+}
+.insight-text {
+  font-family: 'Noto Serif TC', serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.95;
+}
+
+.thought {
+  background: var(--thought-bg);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+.thought-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--thought-accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.thought-label::before {
+  content: '';
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid var(--thought-accent);
+  border-radius: 50%;
+  opacity: .5;
+}
+.thought ol {
+  list-style: none;
+  counter-reset: q;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.thought ol li {
+  font-size: 13.5px;
+  color: var(--thought-text);
+  line-height: 1.75;
+  padding-left: 28px;
+  position: relative;
+  counter-increment: q;
+}
+.thought ol li::before {
+  content: counter(q);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px; height: 20px;
+  background: var(--thought-accent);
+  color: var(--thought-bg);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  opacity: .3;
+  line-height: 1;
+}
+
+/* Note: Floating podcast player CSS/HTML/JS is injected post-render by
+   src/publish/web.py at publish time (only for the date being published).
+   Do NOT add player markup here — it would override the per-day inject and
+   leak into archive pages where no mp3 exists. */
+
+.footer {
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-brand {
+  font-family: 'Libre Bodoni', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--ink-faint);
+}
+.footer-date {
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 600px) {
+  body { padding: 0 20px 80px; }
+  .header { padding: 48px 0 32px; }
+  .toc-list { grid-template-columns: 1fr; }
+  .insight { padding: 20px 20px; }
+  .thought { padding: 16px 18px; }
+  #back-top { bottom: 20px; right: 20px; }
+}
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YE6NJ2QJ63"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YE6NJ2QJ63');
+  </script>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button id="back-top" aria-label="回到頂端" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<header class="header">
+  <div class="header-meta">
+    <span class="header-date">2026 年 12 月 14 日　星期一</span>
+    <span class="header-count">9 篇</span>
+  </div>
+  <h1>沒人在看的那筆帳</h1>
+  <p class="header-lede">企業營收月增 1%、每募一塊錢只有 7.5 分買幣、一筆少了 12 位元組的輸出。今天每個故事的真相，都藏在一行大家順手滑過的數字裡。</p>
+</header>
+
+<nav class="toc" aria-label="文章目錄">
+  <div class="toc-label">Today's Agenda</div>
+  <ol class="toc-list">
+    <li><span class="toc-tag ai">AI</span><a href="#ai-openai-api-moat">OpenAI 的 API 沒有護城河</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-incident-response">市場懲罰的是多日當機</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-sb27-whistleblower">管住 AI 研發 AI，靠吹哨者法</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-bitcoin-pq-migration">比特幣遷移最怕格式錯誤</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-treasury-etf">財庫公司窗口關上，ETF 收割資金</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-stablecoin-circle">穩定幣搬家，USDC 縮水才是問題</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-kalshi-congress">Kalshi 押國會，推手卻來自內華達</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-ai-infra-neocloud">AI 基建的錢不再給新雲端</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-karman-valuation">Karman 的 $1.6B 押在一台機器上</a></li>
+  </ol>
+</nav>
+
+<!-- AI · 科技 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">AI &middot; 科技</span>
+    <span class="section-rule"></span>
+    <span class="section-count">3 篇</span>
+  </div>
+
+  <article class="article" id="ai-openai-api-moat">
+    <div class="article-meta">
+      <span class="article-source">CNBC、TechCrunch 轉引 WSJ</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>OpenAI 在開發者 API 沒有護城河，IPO 估值只能看消費者業務</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">OpenAI 是 ChatGPT 的開發商，正準備明年 IPO。12-11 它推出 GPT-6.3 Astra，Plus、Pro、Business 用戶的用量是一個月前推出的 GPT-6.2 Astra 的 3 倍，不加價。隔天 WSJ 報導，OpenAI 11 月企業銷售比目標低 42%，企業營收月增約 1%，消費者業務月增 6%。GitHub、Jane Street、OpenRouter（讓開發者用同一介面切換多家模型的 API 中介平台）的支出都大幅下滑。年化營收（以當月營收乘以 12 推算的全年數字）11 月底約 $50B，與兩個月前持平。對手 Anthropic 上月完成史上最大 IPO，股價較首日收盤漲約 23%。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究指向一個結論：OpenAI 在企業 API 這一層沒有通路鎖定，流失名單裡出現 OpenRouter，代表開發者換模型的成本接近零。Altman 把新模型的賣點從「更強」改成「好合作」，等於承認企業 API 已經變成產品體驗加價格的肉搏戰，而 OpenAI 的 API 業務正是這場仗的輸家。它真正守得住的只有 ChatGPT 訂閱和 Codex 的直接分發，所以 IPO 估值應該主要按消費者業務來算（信心中等，OpenAI 各通路營收占比未公開）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>年化營收兩個月沒動、企業銷售比目標低 42%，還送三倍用量，Altman 要拿什麼假設說服承銷商毛利曲線會回頭？</li>
+        <li>GitHub、Jane Street、OpenRouter 的使用場景完全不同，卻同時縮減支出，卡住企業開發者的到底是模型能力、延遲，還是 function calling 的可靠性？哪一個是換版本號解決不了的？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-incident-response">
+    <div class="article-meta">
+      <span class="article-source">CNBC</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>市場開始懲罰的不是被駭，而是要好幾天才修得好</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">12-12 CNBC 報導，資安公司 Sophos 的 33 人事件應變（incident response，入侵發生後的調查、圍堵與復原服務）團隊開出 12 個職缺，計畫約六週內擴到 50 人。近期案例包括 LG Energy 15 座工廠因網攻停產，以及 Principal Financial 系統中斷多日。Principal 12-11 股價跌近 7%，連續第三天下跌。資安 ETF 近一個月 HACK 漲約 16%、CIBR 漲 10%、BUG 漲 18%，Palo Alto Networks 漲 35%，CrowdStrike 只漲 4%。Bill Gates 預測一年內網攻將每週發生。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究指向一個結論：投資人開始懲罰的不是「被駭」，而是「多日」當機，Principal 連跌三天就是例子。這種風險不該塞進折現率，而是當成現金流的尾部風險來看，而且只集中在客戶直接操作帳戶的業務，例如壽險、退休金與券商。贏家會是能證明復原時間以小時計的同業（信心中等，Principal 的跌幅可能混有其他基本面因素）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果明天要做一個 AI 驅動的事件應變產品跟 Sophos 搶單，最難複製的是資安分析師，還是已經累積的入侵案例資料集？</li>
+        <li>很多供應鏈攻擊是從 CI/CD 或依賴套件進來的，事件應變擴編只能縮短復原時間，真正的瓶頸會不會其實在 SBOM 和 build attestation 這些基礎設施？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-sb27-whistleblower">
+    <div class="article-meta">
+      <span class="article-source">TechCrunch</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>想管住 AI 自己研發 AI，真正有牙的是吹哨者保護法，不是 SB 27</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Encode 是推動 AI 安全立法的非營利組織。前 Anthropic 員工 Gavin Weinberg 與被 OpenAI 開除的 Jasmine Wang 都已加入，共同推動加州 SB 27「Keeping Human Control of AI Act」。Weinberg 說 Claude 主導的 Anthropic 研發工作比例從 2 月約 1% 升到 8 月約 26%，這個數字未經 Anthropic 證實。METR（評估 AI 模型自主能力的非營利研究機構）估計近期研發加速約 80% 可能來自 AI，但不確定性很高。這些數字被用來論證遞迴自我改進（recursive self-improvement，AI 參與開發下一代 AI、形成加速迴圈）已經在發生。報導列出的其他相關法案包括紐約 RAISE Act 2.0、聯邦 FRONTIER Act 與 AI Whistleblower Protection Act。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究的結論是，「限制無人監督的研發」在技術上查得到，只要在 SLSA、in-toto 這類軟體來源證明框架（記錄每段程式碼由誰寫、由誰審的機制）裡加一個「審查者是人還是 AI」的簽章欄位。卡點在於公司自我申報無從查證，連 26% 這個數字都沒人說得清「Claude 主導」怎麼算。所以監管者真正能用的執法工具是 AI Whistleblower Protection Act，它的實際份量可能比 SB 27 本身更重（信心中等）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果 SB 27 通過，誰的護城河反而變深？是已經跑在前面的大實驗室，還是還沒開始用 AI 做研發的後進者？</li>
+        <li>如果 Anthropic 一直不否認 26% 這個數字，投資人該把它當研發效率的利多，還是 SB 27 通過後被強制限速的利空？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- Web3 · Crypto -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">Web3 &middot; Crypto</span>
+    <span class="section-rule"></span>
+    <span class="section-count">4 篇</span>
+  </div>
+
+  <article class="article" id="web3-bitcoin-pq-migration">
+    <div class="article-meta">
+      <span class="article-source">The Block、CoinDesk</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>比特幣後量子遷移最大的風險不是數學，而是沒人能在協議層擋住一個格式錯誤</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Ledger 是硬體錢包業者，12-11 確認 2.6.0 以前的比特幣 App 有漏洞，受影響的是曾從 Taproot（2021 年比特幣升級引進的新地址格式，bc1p 開頭）地址送出比特幣的帳戶。Galaxy Research 估潛在曝險約 1,211 BTC，12-01 至 12-10 已有 22 個地址被清空，合計 1.1 BTC。另一起無關事件中，一位持有人轉出沉睡逾十年的 23.2 BTC（約 $1.1M），輸出只用了 20 位元組，而 Taproot 要求 32 位元組，約 45 小時後一位礦工在區塊 979,794 把這筆錢收走。週六還有 29 枚 Casascius 實體幣（2011 到 2013 年製造、私鑰封在防拆貼紙下的實體比特幣）共 634 BTC、約 $31M 被搬動。截至 12-12，仍有 33,839 BTC 躺在從未動用的舊地址。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究的判斷信心很高：比特幣規則把未定義長度的見證程式（witness program，鎖定比特幣的條件）保留給未來升級，所以 20 位元組的輸出依規則就是任何人都能花用，Bitcoin Core 的轉發政策只擋得住網路傳播，擋不住礦工自己打包。換句話說，數千萬個地址換格式時，共識層沒有任何人能保證不出錯，唯一的防線是錢包、交易所與託管商的地址驗證測試。有完整測試套件的託管業者如 BitGo 會是遷移期的贏家，自己動手搬十年老幣的個人持有人是最大輸家。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>33,839 BTC 還躺在從未動用的舊地址，如果 Belshe 提的六個月遷移期真的啟動，這批幣進入流通後，承接賣壓的會是交易所還是 OTC 櫃檯？</li>
+        <li>Ledger 說 2.6.0 只是一般性強化，但已經有 22 個地址被清空，還有多少曝險持有人根本沒看到公告？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-treasury-etf">
+    <div class="article-meta">
+      <span class="article-source">The Block</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>財庫公司的增發窗口已經關上，真正收割資金的是比特幣現貨 ETF</h3>
+    <div class="key-signal">
+      <span class="key-signal-icon">!</span>
+      <span class="key-signal-text">Strategy 的買回授權只夠兩週，這是數位資產財庫模式還撐不撐得住的第一個具體期限。</span>
+    </div>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Strategy 是全球持有最多比特幣的上市公司，持有 853,000 BTC，平均成本 $75,409，以 $47,800 計帳面虧損約 $23.5B。10-01 至 12-06 它花 $2.02B 買回自家優先股 STRC（浮動利率永續優先股，每日配息、每月調整利率，讓價格維持在面額 $100 附近），同期只花 $378.3M 買比特幣。12-06 當週發行普通股募得 $319.7M，其中 $292.7M 用於買回 STRC，只有 7.5% 拿去買幣。STRC 12-11 收在 $91.96，有效殖利率 13.05%，買回授權剩 $600.6M，約兩週用量。TD Cowen 下修財庫公司目標價：Strategy 從 $260 到 $180、Strive 從 $56 到 $25、Smarter Web Company 從 £1.15 到 £0.65。同週比特幣現貨 ETF 淨流入 $571M，終止連續六週淨流出。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究從 TD Cowen 的下修幅度讀出答案：Strategy 被砍 31%，Strive 被砍 55%，Smarter Web 被砍 43%，規模越小傷得越重，新進的數位資產財庫公司（DAT，以持有加密資產為主業的上市公司）已經沒有溢價可以增發。Strategy 的護城河是能在信用市場發優先股的規模，但光護盤就燒掉 $2.02B，這道護城河現在本身就是負債。資金正流向更便宜、不必承受稀釋的曝險，比特幣現貨 ETF 是這輪的贏家（信心高，下修幅度與 ETF 資金流都是已公布數據）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>每募 $1 只有 7.5 分買幣，Saylor 貼「Dots don't panic」時，他是在對普通股股東說話，還是在對 STRC 持有人喊話？</li>
+        <li>授權用完後如果 STRC 繼續低於面額，利率會一路往上調，有沒有一個價格水準會讓配息負擔超過增發普通股能募到的現金？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-stablecoin-circle">
+    <div class="article-meta">
+      <span class="article-source">The Defiant、CoinDesk Research</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>穩定幣搬離以太坊傷不到 Circle，USDC 自己在縮水才是問題</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">以太坊在今年 1 月 1 日占美元穩定幣的 52.7%，到 12-10 降到 46%。以太坊上的穩定幣減少 $30.2B 至 $129.3B，同期全市場只縮水 $21.5B，其他鏈合計增加 $8.8B。Tron（以低手續費 USDT 轉帳為主的公鏈）份額從 27% 升到近三分之一。12-04 USDT 市值超越 ETH，成為第二大加密資產。CoinDesk Research 11 月數據顯示，USDT 為 $174.6B、份額升到 61.3%，Circle 發行的 USDC 跌 3.55% 到 $69.4B，且以太坊上的減少超過 USDC 全部跌幅。以太坊質押退出排隊（取回質押 ETH 需要排隊等待）逾 150 萬 ETH，排隊進場只有約 49 萬。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">一個常見假設是 Circle 的收入綁在以太坊結算量上，研究說這是錯的：Circle 賺的是 USDC 流通量帶來的準備金利息，穩定幣換到哪條鏈都不影響營收。真正的威脅是 USDC 自己在縮水，而 USDT 份額升到 61.3%，這場搬家的贏家是 Tether，輸家是 Circle。反向的支撐來自 Fed 繼續升息，每一美元準備金的收益會跟著提高（信心中等，關鍵看 12 月 USDC 能否止跌）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>StarkWare 提議把結算移出以太坊，如果其他 L2（建在以太坊之上、把交易結算回以太坊的擴容鏈）跟進，以太坊作為結算層的護城河到底是網路效應，還是只剩慣性？</li>
+        <li>Lido 的預算損益平衡要 ETH $1,738，現價只有 $1,443，每月的缺口是誰在補，基金會庫存還是代幣持有人的隱性稀釋？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-kalshi-congress">
+    <div class="article-meta">
+      <span class="article-source">CoinDesk</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Kalshi 把賭注押在國會，但推動預測市場立法的是內華達議員</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Kalshi 是受 CFTC（美國商品期貨交易委員會）監管的預測市場龍頭。12-13 CoinDesk 報導，Kalshi 回覆紐澤西州的聲請，請最高法院暫不介入，主張 CFTC 12-03、12-04 定案的新規則應先由下級法院審理，這套規則把運動合約定性為交換契約（swap，受 CFTC 監管的衍生性商品）。同週內華達州在 Crypto.com 與 Robinhood 案中要求最高法院受理。目前第三巡迴法院判預測市場勝訴，其他已判決的上訴法院全部支持州政府，形成巡迴分歧（circuit split，不同聯邦上訴法院對同一問題判決不一）。國防授權法參院版首次在法律文字中定義預測市場，內華達眾議員 Steven Horsford 說會推動預測市場立法。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究點出 Kalshi 真正的對手不是 DraftKings 和 FanDuel，它們已推出自己的預測市場產品、兩邊下注，被吃掉的是內華達的持牌賭場與各州的博弈稅收。Kalshi 在州議會幾乎沒有防線，只能押聯邦層級。但帶頭推動國會立法的 Horsford 來自內華達，國會給的答案未必對 Kalshi 友善（信心中等，Horsford 的草案尚未公布）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>民主黨 1 月掌控兩院後，CFTC 的交換契約定性可能被國會推翻，Kalshi 的投資人有沒有在對沖這個立法風險，還是全押行政規則不會動？</li>
+        <li>如果最高法院一直不受理、分歧持續，Kalshi 在第三巡迴以外要逐州打官司，那用戶屬於哪一州的判定邏輯，要寫在 KYC 那一層還是合約本身？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- VC · 投資動態 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">VC &middot; 投資動態</span>
+    <span class="section-rule"></span>
+    <span class="section-count">2 篇</span>
+  </div>
+
+  <article class="article" id="vc-ai-infra-neocloud">
+    <div class="article-meta">
+      <span class="article-source">CNBC、Bloomberg</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>AI 基建的錢沒有撤，只是不再給借錢蓋機房的人</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">12-10 S&amp;P 500 有 474 檔收跌，是 2026 年最多。Nvidia 第四季累計跌約 45%，自 10 月高點蒸發逾 $2.7T 市值。12-11 Nasdaq 反彈 1.09%，Micron 與 Meta 各漲約 6%，但新雲端（neocloud，專做 GPU 算力出租的雲端業者）續跌，CoreWeave 跌逾 5%、Nebius 跌 6%、IREN 跌 10%，前一天 Nscale 才因融資缺口停工。同日布蘭特原油（國際兩大原油基準價之一）跌逾 5% 至 $85.61、WTI 跌到 $77.67，都是 8 月以來最低，而 Fed 剛以能源推升的通膨為由升息。S&amp;P 500 連動 ETF 至 12-09 流入 $21B，但散戶每日買盤已從年初約 $2.3B 降到 11 月約 $0.5B。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究把同一天的漲跌當成分類標準：握有現金流或掌握瓶頸的公司是贏家，例如 Micron 的記憶體和 Meta 的自有資本支出，靠借錢蓋機房再賭出租的新雲端是輸家。LP 該砍的是新雲端的股權與債權曝險，不是整條 AI 供應鏈。Nvidia 跌 45% 反映的是下游新雲端買家的融資能力在萎縮，不是需求消失（信心中等，單日分化可能只是輪動，要看 1 月新雲端的債務再融資利差是否持續擴大）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>散戶每天買盤從 $2.3B 掉到 $0.5B，ETF 卻還流入 $21B，這波反彈的真實買家是在趁散戶退場建倉，還是只是年底被動再平衡？</li>
+        <li>Barclays 拿 2018 年 12 月比擬「鷹派高峰」，如果油價已經先替 Fed 解決能源通膨，誰會先替轉向定價？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="vc-karman-valuation">
+    <div class="article-meta">
+      <span class="article-source">TechCrunch</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>Karman 的 $1.6B 估值押在一台還沒被驗證的機器上，而不是 AI 需求</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Karman Industries 是資料中心散熱新創，約兩年前以 $4M 種子前輪成立。12-11 它完成 $320M B 輪，投後估值（含本輪資金的公司估值）$1.6B，由 Interlagos 與 Riot Ventures 領投，Google、Microsoft、Jane Street 跟投。它的散熱設備 HPU 以二氧化碳作為工作流體，每台移除 10 MW 熱，公司說可取代 5 台傳統冰水主機（chiller，資料中心傳統冷卻設備），耗電少 10%、占地少 80%。Karman 說客戶需求超過 3 GW（約 3,000 台），洛杉磯附近的 Gigawerx-1 工廠預計 2027 年夏天出貨首批商用機。Nvidia 明年推出的 Rubin Ultra 機櫃據報每櫃耗電 600 kW。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究判斷時間表最可能斷在現場驗證，而不是工廠產能，因為以 CO2 為工作流體的 10 MW 單機在資料中心沒有長期運轉紀錄，營運商不會讓 Rubin Ultra 機櫃能否上線取決於一台缺乏平均故障間隔（MTBF）數據的新設備。換句話說，這筆估值的風險不在 AI 需求，而在一台新機器能不能被信任。真正要盯的是 2027 年首批機組會不會先在 Google 或 Microsoft 自家站點試運轉，如果連策略投資人都不敢先裝，估值剩下的支撐也會消失（信心中等）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Google 和 Microsoft 以策略投資人身分跟投，它們真正要的是股權增值，還是用投資鎖定折扣採購價和供貨順位？</li>
+        <li>Google 和 Microsoft 的冷卻架構完全不同，HPU 要接進既有機房的介面標準由誰定，還是它其實只能用在全新建的站點？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<footer class="footer">
+  <span class="footer-brand">Your Daily Dose of News</span>
+  <span class="footer-date">2026-12-14</span>
+</footer>
+
+<!-- Note: podcast player HTML is injected post-render by src/publish/web.py.
+     Do NOT include player markup here — it would leak into archive pages
+     where no podcast.mp3 exists for that date. -->
+
+<script>
+  const bar = document.getElementById('progress-bar');
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    btn.classList.toggle('visible', window.scrollY > 300);
+  }, { passive: true });
+  // Note: podcast player JS is injected post-render by src/publish/web.py
+  // for the date being published. Do NOT add it here.
+</script>
+</body>
+</html>
