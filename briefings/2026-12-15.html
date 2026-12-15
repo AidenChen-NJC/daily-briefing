@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Daily Dose of News — 2026-12-15</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:           #fafaf8;
+      --surface:      #ffffff;
+      --ink:          #111111;
+      --ink-body:     #2a2a2a;
+      --ink-muted:    #6b6b6b;
+      --ink-faint:    #a0a0a0;
+      --rule:         #e0e0e0;
+      --rule-light:   #eeeeee;
+      --accent:       #c4841d;
+      --accent-soft:  #f5ead6;
+      --accent-text:  #8a5c10;
+      --insight-bg:   #f7f5f0;
+      --insight-rule: #c4841d;
+      --thought-bg:   #f0f4f8;
+      --thought-accent: #4a6fa5;
+      --thought-text: #2c3e5a;
+      --tag-ai:       #1a7a4c;
+      --tag-ai-bg:    #e6f4ed;
+      --tag-web3:     #4a5ba8;
+      --tag-web3-bg:  #e8eaf6;
+      --tag-vc:       #a84a4a;
+      --tag-vc-bg:    #f6e8e8;
+      --signal-bg:    #fffbf0;
+      --signal-border:#e8c862;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:           #0e0e0c;
+        --surface:      #1a1a18;
+        --ink:          #ececec;
+        --ink-body:     #c8c8c0;
+        --ink-muted:    #808078;
+        --ink-faint:    #505050;
+        --rule:         #2a2a28;
+        --rule-light:   #1f1f1d;
+        --accent:       #d4a03a;
+        --accent-soft:  #2a2418;
+        --accent-text:  #d4a03a;
+        --insight-bg:   #16150f;
+        --insight-rule: #d4a03a;
+        --thought-bg:   #12161c;
+        --thought-accent: #6a8ec8;
+        --thought-text: #8aaccf;
+        --tag-ai:       #5cb88a;
+        --tag-ai-bg:    #14241c;
+        --tag-web3:     #7a8ad8;
+        --tag-web3-bg:  #181a28;
+        --tag-vc:       #d87a7a;
+        --tag-vc-bg:    #281818;
+        --signal-bg:    #1c1a10;
+        --signal-border:#8a7530;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 2px; width: 0%;
+      background: var(--accent);
+      z-index: 100;
+      transition: width .08s linear;
+    }
+
+    #back-top {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 40px; height: 40px;
+      background: var(--ink);
+      border: none; border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .2s;
+      color: var(--bg);
+      font-size: 16px; font-weight: 500;
+      z-index: 99;
+      box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    }
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { transform: translateY(-2px); }
+
+    .header {
+      padding: 72px 0 48px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 48px;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .header-date {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .header-count {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .header h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .header-lede {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.85;
+      max-width: 600px;
+    }
+
+    .toc {
+      margin-bottom: 56px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .toc-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 16px;
+    }
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+    .toc-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toc-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .toc-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .toc-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .toc-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .toc-list a {
+      font-size: 13px;
+      color: var(--ink-body);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color .15s;
+    }
+    .toc-list a:hover { color: var(--accent); }
+
+    .section-block { margin-bottom: 72px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .section-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-faint);
+      letter-spacing: .04em;
+    }
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .section-count {
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: .06em;
+    }
+
+    .article {
+      margin-bottom: 56px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--rule-light);
+      scroll-margin-top: 24px;
+    }
+    .article:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .article-source {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .article-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .article-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .article-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .article-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .article h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(20px, 3.5vw, 24px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      letter-spacing: -.01em;
+      margin-bottom: 20px;
+    }
+
+    .key-signal {
+      background: var(--signal-bg);
+      border: 1px solid var(--signal-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .key-signal-icon {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      background: var(--signal-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      margin-top: 1px;
+    }
+    .key-signal-text {
+      font-size: 13px;
+      color: var(--accent-text);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .context-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+    .factual-context {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14px;
+      color: var(--ink-body);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .insight {
+      background: var(--insight-bg);
+      border-left: 3px solid var(--insight-rule);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border-radius: 0 6px 6px 0;
+    }
+    .insight-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 12px;
+    }
+    .insight-text {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.95;
+    }
+
+    .thought {
+      background: var(--thought-bg);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+    .thought-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--thought-accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .thought-label::before {
+      content: '';
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid var(--thought-accent);
+      border-radius: 50%;
+      opacity: .5;
+    }
+    .thought ol {
+      list-style: none;
+      counter-reset: q;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .thought ol li {
+      font-size: 13.5px;
+      color: var(--thought-text);
+      line-height: 1.75;
+      padding-left: 28px;
+      position: relative;
+      counter-increment: q;
+    }
+    .thought ol li::before {
+      content: counter(q);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px; height: 20px;
+      background: var(--thought-accent);
+      color: var(--thought-bg);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      opacity: .3;
+      line-height: 1;
+    }
+
+    /* Note: Floating podcast player CSS/HTML/JS is injected post-render by
+       src/publish/web.py at publish time (only for the date being published).
+       Do NOT add player markup here — it would override the per-day inject and
+       leak into archive pages where no mp3 exists. */
+
+    .footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-brand {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-faint);
+    }
+    .footer-date {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0 20px 80px; }
+      .header { padding: 48px 0 32px; }
+      .toc-list { grid-template-columns: 1fr; }
+      .insight { padding: 20px 20px; }
+      .thought { padding: 16px 18px; }
+      #back-top { bottom: 20px; right: 20px; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YE6NJ2QJ63"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YE6NJ2QJ63');
+  </script>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button id="back-top" aria-label="回到頂端" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<header class="header">
+  <div class="header-meta">
+    <span class="header-date">2026 年 12 月 15 日　星期二</span>
+    <span class="header-count">4 篇</span>
+  </div>
+  <h1>誰在替 AI 的債買單</h1>
+  <p class="header-lede">漂亮的財報、豪氣的大單、一句「您的儲蓄很安全」，每一則都有人在微笑。但把數字翻到背面，帳單已經悄悄寄到了別人手上。</p>
+</header>
+
+<nav class="toc" aria-label="文章目錄">
+  <div class="toc-label">Today's Agenda</div>
+  <ol class="toc-list">
+    <li><span class="toc-tag ai">AI</span><a href="#ai-oracle-ampere">Oracle 的財報超標，是賣掉 Ampere 持股換來的</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-cloudflare-coreweave">Cloudflare 的 $8.6B 大單，和 CoreWeave 是同一種賭注</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-principal-outage">Principal 停擺 12 天，下一個換供應商的是雇主客戶</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-bank-ai-credit">銀行股是在為 AI 債務曝險重新定價</a></li>
+  </ol>
+</nav>
+
+<!-- AI · 科技 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">AI &middot; 科技</span>
+    <span class="section-rule"></span>
+    <span class="section-count">3 篇</span>
+  </div>
+
+  <article class="article" id="ai-oracle-ampere">
+    <div class="article-meta">
+      <span class="article-source">CNBC、Fortune</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>Oracle 的財報超標，是賣掉 Ampere 持股換來的</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Oracle（企業資料庫與雲端業者）12-14 盤後公布 2027 財年第二季財報，營收 $22.1B，年增 38%，高於預期 $21.32B，調整後 EPS $2.04，高於預期 $1.89。雲端營收年增 80% 至 $14.3B，OCI（Oracle Cloud Infrastructure，Oracle 的雲端基礎設施）年增 146%，本季新簽 $42B 合約，客戶包括 Google 與 Meta。RPO（remaining performance obligations，已簽約但尚未認列的營收）卻從上季 $664B 降到 $638B，低於共識 $691.83B，財務長 Hilary Maxson 歸因於美國限制 AI 算力取得的臨時規則讓部分合約被移除。另外，調整後 EPS 含出售 Ampere 持股給 SoftBank 的 $2.7B 稅前利得。GAAP 淨利 $4.96B，低於去年同期 $6.14B，負債接近 $135B，盤後股價約 +1%。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究把 EPS 拆開後，「優於預期」站不住：以 GAAP 淨利 $4.96B 除以每股 $1.58 推得約 31.4 億股，$2.7B 的 Ampere 利得以 15% 至 21% 稅率計，貢獻約每股 $0.68 至 $0.73。扣掉這筆一次性收入，調整後 EPS 只剩約 $1.31 至 $1.36，比預期 $1.89 低了三成左右。信心中等，因為無法確認 $1.89 的共識是否已計入這筆利得，若已計入，「差三成」就不成立。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Google 既是 Oracle 的雲端客戶又是最大的競爭對手，等 TPU 互通做完、Google 想把工作負載搬回自己家的時候，這份合約裡有什麼條款擋得住？</li>
+        <li>監管把合約從 RPO 裡拔掉，可是 OCI 合約綁的是特定區域的實體叢集，GPU 被拔走之後，容量規劃和折舊排程怎麼可能不跟著出事？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-cloudflare-coreweave">
+    <div class="article-meta">
+      <span class="article-source">CNBC、TechCrunch</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>Cloudflare 的 $8.6B 大單，和被市場懲罰的 CoreWeave 是同一種賭注</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Cloudflare（網路安全與邊緣運算業者，邊緣運算指把伺服器放在離用戶近的節點）12-14 宣布與一家未具名的美國 AI 公司簽下 7 年、逾 $8.6B 的合約。其中 $7.9B 是 CPU（通用處理器，相對於主導模型訓練的 GPU）算力，逾 $750M 是雲端服務，相關資本支出約 $2.3B，以手上現金與有價證券支應，對財測影響極小。股價漲 4%。同日 Perplexity 以 $35B 估值完成新一輪募資，Nvidia 大幅參與，前一輪是 2025 年 9 月以 $20B 估值募 $200M，年初至今處理逾 1 千兆 token（模型處理文字的基本單位），其中 74% 是 AI agent（能自主操作工具或電腦、執行多步驟任務的 AI）任務。OpenAI 也推出語音操控電腦的 Skydive，Pro 用戶 $100／月方案每週 5 小時、$500／月方案每週 25 小時。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究把焦點從「CPU 題材」拉回這張合約的信用結構：$8.6B 攤成七年約每年 $1.2B，相當於 Cloudflare 2025 年全年營收的一半以上，對手方沒具名，$2.3B 資本支出還已經用現金先付。這正是市場這季在懲罰 Oracle 和 CoreWeave 的那種結構，單一大客戶、先投入後收錢，風險全由 Cloudflare 股東承擔，股價 +4% 很可能低估了集中度風險。真正的贏家是那家鎖到七年 CPU 產能的 AI 公司（信心中等，若合約含預付或終止賠償條款，風險會大幅降低）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>OpenAI 的 Skydive 按每週時數賣，Anthropic 的 Computer Use 按 token 賣，如果你現在要做一個 agent 產品，哪種定價會讓客戶真的把它嵌進工作流，而不是玩一次就關掉？</li>
+        <li>Perplexity 74% 的 token 是 agent 任務，單位經濟和搜尋完全不同，Srinivas 卻一個毛利數字都沒給，Nvidia 在自家股價破底時大舉跟投，是在看好 Perplexity，還是在補貼自己 GPU 的下游需求？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-principal-outage">
+    <div class="article-meta">
+      <span class="article-source">TechCrunch、Fortune、CNBC</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>Principal 停擺 12 天，下一個要換供應商的是它的雇主客戶</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">資安公司 SOCRadar 與 InfraWatch 偵測到，駭客週末用 AI 駭客工具 Artex，利用 Microsoft 網頁伺服器漏洞 NemesIIS（CVE-2026-142748，CVE 是公開漏洞編號）入侵至少 80 個美國政府系統，包括 NASA、國家公園署與能源部。Microsoft 12-08 就發布了修補。一週後，聯邦 .gov 網域仍有至少 1,800 台伺服器沒打補丁。民間端，Principal Financial（美國退休金與保險業者）的 401(k)（美國雇主退休金帳戶）系統 12-03 下線，停擺 12 天後才恢復登入，至少 12 家上市公司受影響，其中 American Express、Stanley Black &amp; Decker、Fidelity National Financial、Ovintiv、Darden 是 Fortune 500，勞動部已展開調查。Principal 上週股價跌 18%，CEO Deanna Strable 表示「您的退休儲蓄仍安全且維持投資」。同日，聯邦承包商也被要求在 2030-12-31 前改用抗量子加密（能抵抗量子電腦破解的新演算法），OMB 估算遷移成本 $7.1B。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究指出這筆帳不會只落在 Principal 身上：依 ERISA（美國雇主退休金法，規定雇主對員工退休計畫負受託人責任），American Express、Darden 這 12 家雇主有義務監督記錄保管商，勞動部一介入，它們就可能被迫重新評估甚至重新招標。Strable 的「儲蓄安全」在法律上大概站得住，因為資產是信託分離保管，但這句話迴避了資料外洩與 12 天無法存取的責任，那才是集體訴訟會打的地方。贏家是資安投入厚的大型保管商 Fidelity、Vanguard、Empower，輸家是 Principal 和中型同業（信心中等，勞動部調查範圍與是否出新規範都還沒公布）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>OMB 估抗量子遷移要 $7.1B，可是 GAO 說 24 個機關沒一個盤點完、11 個連成本都算不出來，這個數字到底怎麼算的？真實成本翻三倍的話，哪些聯邦承包商的合約會變成賠錢貨？</li>
+        <li>如果 Fidelity 和 Vanguard 的 401(k) 系統跑的也是同一套 IIS 堆疊，它們真的接得住 Principal 流失的客戶嗎？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- Web3 · Crypto -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">Web3 &middot; Crypto</span>
+    <span class="section-rule"></span>
+    <span class="section-count">0 篇</span>
+  </div>
+</section>
+
+<!-- VC · 投資動態 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">VC &middot; 投資動態</span>
+    <span class="section-rule"></span>
+    <span class="section-count">1 篇</span>
+  </div>
+
+  <article class="article" id="vc-bank-ai-credit">
+    <div class="article-meta">
+      <span class="article-source">CNBC、Fortune</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>銀行股不是被網攻嚇跌的，是在為 AI 債務曝險重新定價</h3>
+    <div class="key-signal">
+      <span class="key-signal-icon">!</span>
+      <span class="key-signal-text">AI 的信用風險開始從科技股傳到借錢給它們的銀行。</span>
+    </div>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">12-14 週一美股開高走低，Nasdaq 盤中一度漲 1.4%，收盤跌 1.18% 至 23,308.75。S&amp;P 500 跌 1.15% 至 6,984.58，道瓊跌 494.33 點至 48,499.55，兩者跟著 Nasdaq 進入修正（correction，指數從近期高點跌逾 10%）。金融股領跌，JPMorgan 跌近 3%，Bank of America 與 Wells Fargo 各跌約 2%，CNBC 歸因於網攻疑慮。但同一天美債殖利率是下滑的，10 年期降 3.2bp（基點，0.01 個百分點）至 4.851%，2 年期降 3.4bp。Fed 12-09 升息 1 碼至 4.25%，CME FedWatch 顯示 1 月再升 1 碼的機率為 85%。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究不買單「網攻」這個解釋：被入侵的是 Principal 和政府系統，沒有任何證據顯示 JPMorgan 遭入侵或流失客戶，而當天殖利率曲線微幅變陡，對銀行其實偏利多。更貼近數字的是信用曝險，同週 Fortune 報導 Oracle 五年違約機率從不到 10% 升到 29%、超大型雲端業者發債停擺，而 JPMorgan 和 Bank of America 正是 AI 債的承銷商與放款方。「資安」大概只是一日敘事，「AI 信用曝險」才是會延續的定價，但這是推論，信心中等，要等 JPMorgan 第四季財報出現 AI 相關放款準備增提才算確認。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>JPMorgan 的企業客戶續約和交叉銷售，真的因為資安疑慮掉了嗎？還是「網攻」只是交易員收盤後找的一日敘事？</li>
+        <li>年底造市商的避險部位很薄，自動對沖本身就會放大尾盤反轉，「逢高就賣」裡面到底有多少是流動性結構，而不是基本面？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<footer class="footer">
+  <span class="footer-brand">Your Daily Dose of News</span>
+  <span class="footer-date">2026-12-15</span>
+</footer>
+
+<!-- Note: podcast player HTML is injected post-render by src/publish/web.py.
+     Do NOT include player markup here — it would leak into archive pages
+     where no podcast.mp3 exists for that date. -->
+
+<script>
+  const bar = document.getElementById('progress-bar');
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    btn.classList.toggle('visible', window.scrollY > 300);
+  }, { passive: true });
+  // Note: podcast player JS is injected post-render by src/publish/web.py
+  // for the date being published. Do NOT add it here.
+</script>
+</body>
+</html>
