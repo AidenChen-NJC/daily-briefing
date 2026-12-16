@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Daily Dose of News — 2026-12-16</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:           #fafaf8;
+      --surface:      #ffffff;
+      --ink:          #111111;
+      --ink-body:     #2a2a2a;
+      --ink-muted:    #6b6b6b;
+      --ink-faint:    #a0a0a0;
+      --rule:         #e0e0e0;
+      --rule-light:   #eeeeee;
+      --accent:       #c4841d;
+      --accent-soft:  #f5ead6;
+      --accent-text:  #8a5c10;
+      --insight-bg:   #f7f5f0;
+      --insight-rule: #c4841d;
+      --thought-bg:   #f0f4f8;
+      --thought-accent: #4a6fa5;
+      --thought-text: #2c3e5a;
+      --tag-ai:       #1a7a4c;
+      --tag-ai-bg:    #e6f4ed;
+      --tag-web3:     #4a5ba8;
+      --tag-web3-bg:  #e8eaf6;
+      --tag-vc:       #a84a4a;
+      --tag-vc-bg:    #f6e8e8;
+      --signal-bg:    #fffbf0;
+      --signal-border:#e8c862;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:           #0e0e0c;
+        --surface:      #1a1a18;
+        --ink:          #ececec;
+        --ink-body:     #c8c8c0;
+        --ink-muted:    #808078;
+        --ink-faint:    #505050;
+        --rule:         #2a2a28;
+        --rule-light:   #1f1f1d;
+        --accent:       #d4a03a;
+        --accent-soft:  #2a2418;
+        --accent-text:  #d4a03a;
+        --insight-bg:   #16150f;
+        --insight-rule: #d4a03a;
+        --thought-bg:   #12161c;
+        --thought-accent: #6a8ec8;
+        --thought-text: #8aaccf;
+        --tag-ai:       #5cb88a;
+        --tag-ai-bg:    #14241c;
+        --tag-web3:     #7a8ad8;
+        --tag-web3-bg:  #181a28;
+        --tag-vc:       #d87a7a;
+        --tag-vc-bg:    #281818;
+        --signal-bg:    #1c1a10;
+        --signal-border:#8a7530;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 2px; width: 0%;
+      background: var(--accent);
+      z-index: 100;
+      transition: width .08s linear;
+    }
+
+    #back-top {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 40px; height: 40px;
+      background: var(--ink);
+      border: none; border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .2s;
+      color: var(--bg);
+      font-size: 16px; font-weight: 500;
+      z-index: 99;
+      box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    }
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { transform: translateY(-2px); }
+
+    .header {
+      padding: 72px 0 48px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 48px;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .header-date {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .header-count {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .header h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .header-lede {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.85;
+      max-width: 600px;
+    }
+
+    .toc {
+      margin-bottom: 56px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .toc-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 16px;
+    }
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+    .toc-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toc-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .toc-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .toc-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .toc-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .toc-list a {
+      font-size: 13px;
+      color: var(--ink-body);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color .15s;
+    }
+    .toc-list a:hover { color: var(--accent); }
+
+    .section-block { margin-bottom: 72px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .section-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-faint);
+      letter-spacing: .04em;
+    }
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .section-count {
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: .06em;
+    }
+
+    .article {
+      margin-bottom: 56px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--rule-light);
+      scroll-margin-top: 24px;
+    }
+    .article:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .article-source {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .article-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .article-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .article-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .article-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .article h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(20px, 3.5vw, 24px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      letter-spacing: -.01em;
+      margin-bottom: 20px;
+    }
+
+    .key-signal {
+      background: var(--signal-bg);
+      border: 1px solid var(--signal-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .key-signal-icon {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      background: var(--signal-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      margin-top: 1px;
+    }
+    .key-signal-text {
+      font-size: 13px;
+      color: var(--accent-text);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .context-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+    .factual-context {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14px;
+      color: var(--ink-body);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .insight {
+      background: var(--insight-bg);
+      border-left: 3px solid var(--insight-rule);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border-radius: 0 6px 6px 0;
+    }
+    .insight-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 12px;
+    }
+    .insight-text {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.95;
+    }
+
+    .thought {
+      background: var(--thought-bg);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+    .thought-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--thought-accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .thought-label::before {
+      content: '';
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid var(--thought-accent);
+      border-radius: 50%;
+      opacity: .5;
+    }
+    .thought ol {
+      list-style: none;
+      counter-reset: q;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .thought ol li {
+      font-size: 13.5px;
+      color: var(--thought-text);
+      line-height: 1.75;
+      padding-left: 28px;
+      position: relative;
+      counter-increment: q;
+    }
+    .thought ol li::before {
+      content: counter(q);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px; height: 20px;
+      background: var(--thought-accent);
+      color: var(--thought-bg);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      opacity: .3;
+      line-height: 1;
+    }
+
+    /* Note: Floating podcast player CSS/HTML/JS is injected post-render by
+       src/publish/web.py at publish time (only for the date being published).
+       Do NOT add player markup here — it would override the per-day inject and
+       leak into archive pages where no mp3 exists. */
+
+    .footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-brand {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-faint);
+    }
+    .footer-date {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0 20px 80px; }
+      .header { padding: 48px 0 32px; }
+      .toc-list { grid-template-columns: 1fr; }
+      .insight { padding: 20px 20px; }
+      .thought { padding: 16px 18px; }
+      #back-top { bottom: 20px; right: 20px; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YE6NJ2QJ63"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YE6NJ2QJ63');
+  </script>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button id="back-top" aria-label="回到頂端" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<header class="header">
+  <div class="header-meta">
+    <span class="header-date">2026 年 12 月 16 日　星期三</span>
+    <span class="header-count">6 篇</span>
+  </div>
+  <h1>誰在替誰墊錢？</h1>
+  <p class="header-lede">從 Nvidia 給 Amazon 的一年帳期、法國央行搶先占位的結算層，到私募市場還沒跟上的估值，今天每一個故事背後，都有人默默扛下了別人不想付的成本。</p>
+</header>
+
+<nav class="toc" aria-label="文章目錄">
+  <div class="toc-label">Today's Agenda</div>
+  <ol class="toc-list">
+    <li><span class="toc-tag ai">AI</span><a href="#ai-nvidia-payment-terms">Nvidia 的護城河變成一年帳期</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-openai-jalapeno">Jalapeño 的 17 倍是喊價</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-banque-de-france-pontes">法國央行搶走 EURC 在歐洲的未來</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-core-ppi-private-marks">核心通膨砍掉降息劇本，私募估值補跌</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-clickhouse-series-e">ClickHouse $250 億的 agent 故事</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-anthropic-lockup">Anthropic 新高與 15 億股解禁</a></li>
+  </ol>
+</nav>
+
+<!-- AI · 科技 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">AI &middot; 科技</span>
+    <span class="section-rule"></span>
+    <span class="section-count">2 篇</span>
+  </div>
+
+  <article class="article" id="ai-nvidia-payment-terms">
+    <div class="article-meta">
+      <span class="article-source">CoinDesk、TrendForce、Taipei Times、Yahoo Finance</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>Nvidia 的護城河正從 CUDA 變成只有它付得起的一年帳期</h3>
+    <div class="key-signal">
+      <span class="key-signal-icon">!</span>
+      <span class="key-signal-text">AI 晶片的競爭開始比資產負債表，不再只比晶片本身。</span>
+    </div>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Nvidia 是全球最大的 AI 晶片供應商。Financial Times 12-15 報導，Nvidia 給 Amazon 最長 364 天支付一份數百億美元 GPU 合約的貨款，Meta 在另一份合約拿到 90 天，兩者都能認列為 2026 年營收。Nvidia 應收帳款一年內增加超過一倍，DSO（應收帳款周轉天數，賣出後平均幾天收到錢）從 1 月的 51 天升到 10 月的 64 天。同一天 Reuters 報導，Nvidia 暫停 L20、RTX Pro 5000、RTX Pro 6000D 等四款出口合規晶片（為符合美國出口管制而降規的對中版本）對中國出貨，並取消 12 月小量出貨的 RTX Pro 5500。TrendForce 12-03 則報導，Nvidia 的 AI 伺服器供應商要求客戶最高 100% 預付。Nvidia 股價盤中觸及 52 週低點 $120.26，今年以來跌約 34.5%。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">「上游要預付、下游給帳期」這組對照其實被誤讀了，伺服器廠的 100% 預付主要針對出口審查拖到 8 週以上的受管制地區客戶，不是 Amazon、Meta 這類超大規模雲端業者。真正的訊號在於，Dell、Supermicro 自己都在要預付，沒有資產負債表能綁著 AMD MI400 給一年帳期，於是 Nvidia 的鎖客能力有一部分已經從 CUDA（Nvidia 的軟體開發生態）轉成只有它付得起的融資。輸家是資產負債表較薄的 AMD 與伺服器廠，不過預付條件的適用範圍屬於推論，信心中等。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Amazon 拿到 364 天帳期，同時 Trainium3 已經在自家推論管線上線，這筆數百億美元的訂單有多少只是過渡備案，等自研晶片良率到位就不續約？</li>
+        <li>如果 Nvidia 信用評等被降一檔，供應商回頭重新議價預付條件，整條 AI 算力供應鏈會先在哪個節點斷掉？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-openai-jalapeno">
+    <div class="article-meta">
+      <span class="article-source">SemiAnalysis（經 Crypto Briefing、MLQ 轉述）</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>Jalapeño 的 17 倍是喊價，在主流區間 Nvidia 新一代反而縮小了差距</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">OpenAI 開發了第一顆自研推論晶片（專門跑已訓練好模型的晶片）Jalapeño。半導體研究機構 SemiAnalysis 12-14 公布 agent 工作負載基準測試 AgentX 的結果：在 P90 延遲（九成請求在此時間內完成）4.36 秒時，Jalapeño 每百萬瓦每秒處理 2,210 萬 token，Nvidia 旗艦 Vera Rubin NVL72 在 4.39 秒時只有 129 萬，差距約 17 倍。放寬到較慢的延遲區間，優勢縮到約 1.41 倍。測試晶片是 OpenAI 提供的工程樣品，跑的是 Meta Muse Spark 1.3／Open 816B 模型、FP4（4 位元浮點）精度。8 月單輪測試中，Jalapeño 對上一代 GB200／GB300 的每瓦優勢是 1.5 到 1.9 倍。OpenAI 計畫年底前開始部署，目前沒有 SemiAnalysis 以外的獨立驗證。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">在主流工作區間，Jalapeño 對 Vera Rubin 只剩 1.41 倍，比 8 月對上一代 GB200／GB300 的 1.5 到 1.9 倍還低，代表 Nvidia 的世代升級反而縮小了差距。所以這組數字更像採購喊價，不是技術勝利。受惠的是所有正在跟 Nvidia 談條件的大客戶，包括 Amazon 和 Meta，Nvidia 則可能在帳期之外還得再讓價（單一來源加工程樣品，信心中等）。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Google TPU 花了十年才讓外部客戶敢把生產負載搬上去，如果 OpenAI 只自用 Jalapeño，它要怎麼防止 Anthropic 和 Meta 用 AMD 或自研晶片把推論成本壓到同一水準？</li>
+        <li>從工程樣品到量產良率穩定通常要 12 到 18 個月，如果 Jalapeño 走台積電 CoWoS 產線，得跟 Nvidia、AMD、Broadcom 搶同一條產能，排隊順序誰說了算？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- Web3 · Crypto -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">Web3 &middot; Crypto</span>
+    <span class="section-rule"></span>
+    <span class="section-count">1 篇</span>
+  </div>
+
+  <article class="article" id="web3-banque-de-france-pontes">
+    <div class="article-meta">
+      <span class="article-source">Banque de France 新聞稿、Cointelegraph、Payment Expert、FX News Group</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>法國央行沒搶走 Circle 的收入，搶走的是 EURC 在歐洲的未來</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">英格蘭銀行 12-15 公布系統性英鎊穩定幣（規模大到影響金融穩定、改由央行直接監管的穩定幣）最終規則。每檔暫定發行上限 £400 億，至少 30% 準備金要放在不付息的英格蘭銀行存款，其餘可投資英國公債，開業即被認定為系統性的發行商初期最多可 95% 投資公債，且不得對持有餘額付息。同一天，法國央行與 Euroclear 讓代幣化 NEU CP（法國的短期可轉讓商業本票）正式上線，跑在 Euroclear 的 DLT（分散式帳本技術）平台上，透過歐元體系的 Pontes 方案（連接 DLT 平台與央行結算系統的橋接機制）用央行貨幣結算。這個市場流通量約 €3,000 億，首波 8 家發行機構包括 Crédit Agricole、BPI France、Caisse des Dépôts，法國央行目標 2028 年前整體遷移。專案原訂 2026 年底才進試點，實際提早上線。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">說私人穩定幣在這裡「被國家取代、收入歸零」是錯誤前提，NEU CP 原本就以傳統方式結算，Circle 和 Tether 從來不在這個市場的結算層。真正被拿走的是未來選擇權：歐洲代幣化證券原本可能用 Circle 的歐元穩定幣 EURC 當結算資產，現在這個位置已經被 Pontes 的央行貨幣先占走。輸家是 Circle，遷移成本則由帶有公股色彩的首批發行機構（BPI France、Caisse des Dépôts、SFIL）與 Euroclear 承擔。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果你是 Coinbase，要在英國發英鎊穩定幣，三成準備金拿不到利息，真正的路是靠支付場景走量薄利，還是根本沒人會為這個經濟模型去申請牌照？</li>
+        <li>Pontes 的結算終局性（交易何時算不可逆）跟 Ethereum 的定義完全不同，如果 DeFi 協議想拿這些代幣化本票當抵押品，清算時會在哪裡卡住？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- VC · 投資動態 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">VC &middot; 投資動態</span>
+    <span class="section-rule"></span>
+    <span class="section-count">3 篇</span>
+  </div>
+
+  <article class="article" id="vc-core-ppi-private-marks">
+    <div class="article-meta">
+      <span class="article-source">CNBC、investingLive、Motley Fool</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>核心通膨把降息劇本砍掉了，下一個補跌的是私募估值，不是 Nvidia</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">美國勞工統計局（BLS）12-15 公布 11 月 PPI（生產者物價指數，衡量批發端價格），總體月減 0.1%，是 6 月以來首次下跌，年增 5.7%。降幅八成以上來自汽油，汽油指數單月跌 15.6%。扣除食品與能源的核心 PPI 卻月增 0.4%，是預期 0.2% 的兩倍，年增從 4.7% 升到 4.9%。Citigroup 預估 Fed 偏好的核心 PCE（個人消費支出物價指數的核心版）同月升到 3.4%，市場報導 1 月升息機率約八成（二手數字，未經 CME FedWatch 核對）。道瓊當天跌 786 點、約 1.6%，收約 47,714 點，今年以來轉為下跌。Nasdaq 跌 0.87%，距 10-06 高點跌近 16%。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">研究指向一個結論：公開市場已經把「2027 下半年降息」的劇本砍掉了，Nasdaq 距高點跌 16%、Nvidia 今年跌 34.5% 就是重新定價的結果。還沒調整的是私募估值，ClickHouse 同一週照樣以 $250 億完成融資。下一個要補跌的，是用私募標記記帳的成長基金 LP（有限合夥人，出資給基金的機構），而不是已經被砍過的 Nvidia，不過這是中等信心的推論，要等 Q4 基金淨值報告才能確認。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>核心 PPI 從 4.7% 加速到 4.9%，Citi 預估核心 PCE 升到 3.4%，到底還有誰在用「2027 下半年降息」當折現率幫成長股定價？</li>
+        <li>Oracle 自由現金流轉負 $244 億，市場照樣讓它漲 10%，這是真實的企業 AI 支出牽引力，還是 2021 年 SaaS 那種虛榮倍數又回來了？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="vc-clickhouse-series-e">
+    <div class="article-meta">
+      <span class="article-source">TechCrunch、The Next Web、Business Wire</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>ClickHouse 用 agent 故事拿到 $250 億，但它的引擎只吃得下一半的 agent 查詢</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">ClickHouse 是開源的分析型資料庫（OLAP，專門對大量資料做即時統計查詢），12-14 宣布完成 $5 億 E 輪，由 Goldman Sachs Alternatives 成長股權部門（專投已有營收的後期公司）領投，投後估值 $250 億。上一輪是 2026 年 1 月 Dragoneer 領投的 D 輪，估值 $150 億，不到一年漲約 67%。2025 年 5 月時估值還只有 $63.5 億。Palo Alto Networks 執行長 Nikesh Arora 加入董事會，既有股東包括 T. Rowe Price。新資金將用於把產品從分析資料庫延伸到統一企業資料堆疊，主打 agentic AI 工作負載，這輪在 Nasdaq 距高點跌近 16% 的同一週完成。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">「ClickHouse 是 agent 查詢層」這個賣點只對了一半。它的 MergeTree 引擎用稀疏索引，每查一筆資料至少要讀一整個區塊（預設約 8,192 列），碰上 agent 每秒數千次的隨機鍵查詢，效率明顯不如 RocksDB 這類鍵值儲存（KV store），所以它只適合讓 agent 做統計聚合，不適合存 agent 的狀態。這也解釋了這輪錢為什麼要拿去擴張成「統一資料堆疊」：ClickHouse 得補上自己最不擅長的那一塊。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Databricks、Snowflake、DuckDB 都在講同一個 agent 查詢層故事，ClickHouse 客戶裡真正跑 agent 生產負載的那群，淨收入留存率（NRR）到底有多少？這輪錢會不會其實是在買開源裝機量？</li>
+        <li>公開市場砍 Nvidia 三成五，私募卻給一個 CPU 端資料庫 $250 億，同時持有兩邊的 T. Rowe Price，它的 LP 知道自己左手在賣 GPU 層、右手在買查詢層嗎？淨曝險到底是多還是空？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="vc-anthropic-lockup">
+    <div class="article-meta">
+      <span class="article-source">Yahoo Finance、BigGo Finance、Motley Fool、GuruFocus</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>Anthropic 的新高有一部分是籌碼稀缺撐出來的，15 億股解禁才是真考驗</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Anthropic 是開發 Claude 的 AI 公司，11 月以每股 $83 上市。12-15 首批最多 3.03 億股解禁（lock-up 到期，即 IPO 後內部人不得賣股的期間結束），股價不跌反漲約 4.9%，收 $129.22，盤中創上市新高 $131.84，較 IPO 價漲約 56%。同一天 Nvidia 跌到 52 週新低。後續還有 1-05 的 3.03 億股，1-19 與 2-02 各約 3.53 億股，2026 財年財報後另有約 15 億股 A 類股解禁。Anthropic 將在 12-21 開盤前納入 Nasdaq-100，帶進追蹤指數、依權重強制買進的被動資金。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">解禁不是稀釋，那 15 億股本來就算在市值裡，以 $129 計約 $1,935 億，增加的是可流通的籌碼而不是股數。真正要重估的是押注籌碼稀缺而追高的買盤，財報後那批股數約是首批的五倍，流通盤結構會徹底改變。現在的股價溢價有一部分來自籌碼少，這個邏輯是確定的，但溢價到底有多大，在拿到總股本數據之前還無法量化。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果 12-21 納入 Nasdaq-100 的被動買盤占了當週成交量的大半，解禁日「沒人賣」會不會只是套利者在等著把股票賣給指數基金，跟產品牽引力毫無關係？</li>
+        <li>Amazon 和 Google 同時是最大股東和 Claude 最大分銷通路，它們不賣是因為看好產品，還是怕一賣之後獨家分銷條款要重談？護城河到底在模型，還是在通路？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<footer class="footer">
+  <span class="footer-brand">Your Daily Dose of News</span>
+  <span class="footer-date">2026-12-16</span>
+</footer>
+
+<!-- Note: podcast player HTML is injected post-render by src/publish/web.py.
+     Do NOT include player markup here — it would leak into archive pages
+     where no podcast.mp3 exists for that date. -->
+
+<script>
+  const bar = document.getElementById('progress-bar');
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    btn.classList.toggle('visible', window.scrollY > 300);
+  }, { passive: true });
+  // Note: podcast player JS is injected post-render by src/publish/web.py
+  // for the date being published. Do NOT add it here.
+</script>
+</body>
+</html>
