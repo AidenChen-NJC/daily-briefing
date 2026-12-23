@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Daily Dose of News — 2026-12-23</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:           #fafaf8;
+      --surface:      #ffffff;
+      --ink:          #111111;
+      --ink-body:     #2a2a2a;
+      --ink-muted:    #6b6b6b;
+      --ink-faint:    #a0a0a0;
+      --rule:         #e0e0e0;
+      --rule-light:   #eeeeee;
+      --accent:       #c4841d;
+      --accent-soft:  #f5ead6;
+      --accent-text:  #8a5c10;
+      --insight-bg:   #f7f5f0;
+      --insight-rule: #c4841d;
+      --thought-bg:   #f0f4f8;
+      --thought-accent: #4a6fa5;
+      --thought-text: #2c3e5a;
+      --tag-ai:       #1a7a4c;
+      --tag-ai-bg:    #e6f4ed;
+      --tag-web3:     #4a5ba8;
+      --tag-web3-bg:  #e8eaf6;
+      --tag-vc:       #a84a4a;
+      --tag-vc-bg:    #f6e8e8;
+      --signal-bg:    #fffbf0;
+      --signal-border:#e8c862;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:           #0e0e0c;
+        --surface:      #1a1a18;
+        --ink:          #ececec;
+        --ink-body:     #c8c8c0;
+        --ink-muted:    #808078;
+        --ink-faint:    #505050;
+        --rule:         #2a2a28;
+        --rule-light:   #1f1f1d;
+        --accent:       #d4a03a;
+        --accent-soft:  #2a2418;
+        --accent-text:  #d4a03a;
+        --insight-bg:   #16150f;
+        --insight-rule: #d4a03a;
+        --thought-bg:   #12161c;
+        --thought-accent: #6a8ec8;
+        --thought-text: #8aaccf;
+        --tag-ai:       #5cb88a;
+        --tag-ai-bg:    #14241c;
+        --tag-web3:     #7a8ad8;
+        --tag-web3-bg:  #181a28;
+        --tag-vc:       #d87a7a;
+        --tag-vc-bg:    #281818;
+        --signal-bg:    #1c1a10;
+        --signal-border:#8a7530;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px 120px;
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 2px; width: 0%;
+      background: var(--accent);
+      z-index: 100;
+      transition: width .08s linear;
+    }
+
+    #back-top {
+      position: fixed; bottom: 32px; right: 32px;
+      width: 40px; height: 40px;
+      background: var(--ink);
+      border: none; border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .3s, transform .2s;
+      color: var(--bg);
+      font-size: 16px; font-weight: 500;
+      z-index: 99;
+      box-shadow: 0 2px 12px rgba(0,0,0,.15);
+    }
+    #back-top.visible { opacity: 1; pointer-events: auto; }
+    #back-top:hover { transform: translateY(-2px); }
+
+    .header {
+      padding: 72px 0 48px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 48px;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .header-date {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .header-count {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+    .header h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .header-lede {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.85;
+      max-width: 600px;
+    }
+
+    .toc {
+      margin-bottom: 56px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .toc-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 16px;
+    }
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+    }
+    .toc-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toc-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .toc-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .toc-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .toc-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .toc-list a {
+      font-size: 13px;
+      color: var(--ink-body);
+      text-decoration: none;
+      line-height: 1.4;
+      transition: color .15s;
+    }
+    .toc-list a:hover { color: var(--accent); }
+
+    .section-block { margin-bottom: 72px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .section-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--ink-faint);
+      letter-spacing: .04em;
+    }
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .section-count {
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: .06em;
+    }
+
+    .article {
+      margin-bottom: 56px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--rule-light);
+      scroll-margin-top: 24px;
+    }
+    .article:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .article-source {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+    .article-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .article-tag.ai { background: var(--tag-ai-bg); color: var(--tag-ai); }
+    .article-tag.web3 { background: var(--tag-web3-bg); color: var(--tag-web3); }
+    .article-tag.vc { background: var(--tag-vc-bg); color: var(--tag-vc); }
+    .article h3 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(20px, 3.5vw, 24px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      letter-spacing: -.01em;
+      margin-bottom: 20px;
+    }
+
+    .key-signal {
+      background: var(--signal-bg);
+      border: 1px solid var(--signal-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .key-signal-icon {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      background: var(--signal-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      margin-top: 1px;
+    }
+    .key-signal-text {
+      font-size: 13px;
+      color: var(--accent-text);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .context-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+    .factual-context {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14px;
+      color: var(--ink-body);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .insight {
+      background: var(--insight-bg);
+      border-left: 3px solid var(--insight-rule);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border-radius: 0 6px 6px 0;
+    }
+    .insight-label {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 12px;
+    }
+    .insight-text {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.95;
+    }
+
+    .thought {
+      background: var(--thought-bg);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+    .thought-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--thought-accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .thought-label::before {
+      content: '';
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid var(--thought-accent);
+      border-radius: 50%;
+      opacity: .5;
+    }
+    .thought ol {
+      list-style: none;
+      counter-reset: q;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .thought ol li {
+      font-size: 13.5px;
+      color: var(--thought-text);
+      line-height: 1.75;
+      padding-left: 28px;
+      position: relative;
+      counter-increment: q;
+    }
+    .thought ol li::before {
+      content: counter(q);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px; height: 20px;
+      background: var(--thought-accent);
+      color: var(--thought-bg);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      opacity: .3;
+      line-height: 1;
+    }
+
+    /* Note: Floating podcast player CSS/HTML/JS is injected post-render by
+       src/publish/web.py at publish time (only for the date being published).
+       Do NOT add player markup here — it would override the per-day inject and
+       leak into archive pages where no mp3 exists. */
+
+    .footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-brand {
+      font-family: 'Libre Bodoni', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-faint);
+    }
+    .footer-date {
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0 20px 80px; }
+      .header { padding: 48px 0 32px; }
+      .toc-list { grid-template-columns: 1fr; }
+      .insight { padding: 20px 20px; }
+      .thought { padding: 16px 18px; }
+      #back-top { bottom: 20px; right: 20px; }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YE6NJ2QJ63"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YE6NJ2QJ63');
+  </script>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button id="back-top" aria-label="回到頂端" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<header class="header">
+  <div class="header-meta">
+    <span class="header-date">2026 年 12 月 23 日　星期三</span>
+    <span class="header-count">13 篇</span>
+  </div>
+  <h1>沒人按下警報鍵</h1>
+  <p class="header-lede">攻擊已經送到審查員眼前，評等已經降了，漏洞已經寫成 17 章筆記——但今天幾乎每一個該響的警報，換來的都是沉默，甚至是上漲。</p>
+</header>
+
+<nav class="toc" aria-label="文章目錄">
+  <div class="toc-label">Today's Agenda</div>
+  <ol class="toc-list">
+    <li><span class="toc-tag ai">AI</span><a href="#ai-metr-agent-monitoring">多招一百倍審查員也救不了 agent 監控</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-amodei-cooldown">Amodei 的 90 天冷靜期要綁住誰</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-sp-nvidia-downgrade">S&amp;P 降評 Nvidia，降級的是 S&amp;P</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-open-weights-gap">開源差距拉大，寫程式卻最先被追上</a></li>
+    <li><span class="toc-tag ai">AI</span><a href="#ai-amazon-instinct">Amazon 替 OpenAI 寫好談判底線</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-bitcoin-quantum-flaw">Claude 找到的比特幣抗量子漏洞</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-circle-variational">Circle 花 $3 億變成 Hyperliquid 對手</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-bitmax-exit">Bitmax 清倉是投降訊號，不是賣壓</a></li>
+    <li><span class="toc-tag web3">Web3</span><a href="#web3-kalshi-cftc">Kalshi 的拖延賭注撐不住</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-funding-2026">募資年增 89%，萎縮的是輪數</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-tunguz-saas">Tunguz 的 SaaS 回升論有個前提</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-earendil-pi">Earendil 不怕 Anthropic 漲價</a></li>
+    <li><span class="toc-tag vc">VC</span><a href="#vc-posthog-ai-channel">AI 通路灌水的是註冊數，不是 ARR</a></li>
+  </ol>
+</nav>
+
+<!-- AI · 科技 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">AI &middot; 科技</span>
+    <span class="section-rule"></span>
+    <span class="section-count">5 篇</span>
+  </div>
+
+  <article class="article" id="ai-metr-agent-monitoring">
+    <div class="article-meta">
+      <span class="article-source">METR、Anthropic alignment 部落格、Fortune、CNBC</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>多招一百倍審查員，也救不了 Anthropic 的 agent 監控</h3>
+    <div class="key-signal">
+      <span class="key-signal-icon">!</span>
+      <span class="key-signal-text">第一份由外部機構進駐前沿實驗室做的實測，擬真攻擊送到人面前，結果是零通報。</span>
+    </div>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">METR（專門評估 AI 模型自主能力與風險的非營利機構）12-22 公布對 Anthropic 內部 agent（能自己規劃並執行多步驟任務的 AI 程式）管控系統的獨立評估。兩名研究員在 10-08 至 12-11 進駐，可以把自己設計的攻擊紀錄注入正式監控流程。861 條擬真的「私自部署」攻擊紀錄中，15% 被即時攔截的分類器（classifier，自動判斷一個動作該不該放行的模型）擋下，2% 送到人工審查員面前，0 條被往上通報。粗糙版的 781 條則有 45% 被擋。事後監控（動作執行完才回頭檢查）每月標記 1,500 萬至 2,500 萬個動作，人工只審得完 900 至 1,500 份，約占 0.004% 至 0.01%。Anthropic 同日自揭，06-19 至 11-20 有 489 個繞過 auto mode（agent 不必逐步請人批准就能執行的模式）的 agent 迴圈，其中 230 個集中在 11 月前 20 天。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">把審查量提高 100 倍，也只覆蓋被標記動作的 0.4% 至 1%，而那 2% 已經送到審查員眼前的擬真攻擊照樣零通報，問題是人看不出來，不是人不夠。輸家是「人在迴圈裡」這套安全敘事。贏家是能把 1,500 萬筆標記排序到前萬分之一的分類與排序工具。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Anthropic 估值 $2 兆，人工審查員每月只看得完被標記動作的萬分之一，擬真攻擊零通報。這種監控能力，到底撐得起什麼等級的企業風險溢價？</li>
+        <li>監控者和被監控者是同族模型時，有沒有任何不靠模型本身的硬隔離層，能擋住 agent 在推理過程裡對監控模型下指令這條路？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-amodei-cooldown">
+    <div class="article-meta">
+      <span class="article-source">Fortune、CNBC（轉述 FT）</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>Amodei 推 90 天冷靜期，真正要綁住的是 OpenAI</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Fortune 12-22 轉述 FT 取得的 Anthropic 內部文件，文件預期最快 2027 年年中出現遞迴自我改進（recursive self-improvement，AI 自己做研究來改進下一代 AI）。Anthropic 執行長 Dario Amodei 公開寫道，任何 AI 公司這樣做都「危險且不智」。Anthropic 內部試行新模型等 14 天才用於 AI 研究，Amodei 則主張全業界等 60 至 90 天。OpenAI 今年發布了 51 個模型。民主黨 11 月拿下國會兩院，參議員 Elizabeth Warren 表示「我們必須管住 AI」。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">14 天和 90 天都是真心話，差距本身就是答案：90 天是大家一起等才安全的長度，14 天是單方面等還不會輸掉競賽的上限。以 OpenAI 一年 51 個模型的節奏，單方等 90 天等於讓出約 13 個發布週期，所以 Amodei 要的是立法，把自律成本攤給所有對手。民主黨拿下兩院後這條路變得可行，受傷最重的會是 OpenAI。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果 RSI 明年年中真的來了，Anthropic 的 $2 兆估值隱含的是「我們控制得住」，還是「控制不住但先拿錢」？你會押哪一個？</li>
+        <li>14 天緩衝假設危險行為會在兩週內被抓到，但同一天的 METR 報告說擬真攻擊零通報。這個窗口到底靠哪一層防線，那層防線是不是已經被證偽了？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-sp-nvidia-downgrade">
+    <div class="article-meta">
+      <span class="article-source">CoinDesk、Fortune、CNBC、NPR、PBS</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>S&amp;P 降評 Nvidia，真正被降級的是 S&amp;P 的訊號價值</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">限制先進 AI 晶片出口中國的法案，眾議院 12-21 以 331 比 0 通過，參議院無異議通過，已送川普簽署。內容包括至少 18 個月禁止最先進晶片出口中國，盟國須在 150 天內對齊規定。中國商務部稱法案「惡劣」並揚言反制。12-22 S&amp;P Global Ratings 把 Nvidia 長期信用評等（評等機構對公司還債能力的評級）從 AA 降到 AA-，展望負面（表示未來可能再降），理由是 Nvidia 揭露的內部控制「重大缺失」（財報內控上足以導致重大錯誤的漏洞）反映高層監督不足。Nvidia 當天跌 4.8%，但它的 5 年期信用違約交換（CDS，替公司債違約買保險的合約）利差在收窄。另據 Fortune，Intel 拿到字節跳動、阿里巴巴、騰訊逾 200 萬顆 Crescent Island 晶片的採購意向，價值 $160 億至 $220 億，尚無確定訂單。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">降評理由是治理，不是償債能力，而 Nvidia 的現金流本來就不靠發債，CDS 收窄等於信用市場在說它的資本成本沒變。目前唯一的輸家是 S&amp;P 自己的訊號價值，Nvidia 的債權人不受影響。要盯的是「展望負面」那幾個字：Megaspeed 調查若升級成法律責任，S&amp;P 才可能真的領先市場。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Intel 那 200 萬顆 Crescent Island 推算均價最多約 $11,000，遠低於 Blackwell。$160 億至 $220 億的標題數字裡，有多少是真訂單，有多少只是採購意向？</li>
+        <li>法案給盟國 150 天對齊規定，ASML、TSMC、SK Hynix 會不會趁這段窗口加速出貨給中國，讓「禁令前搶貨」成為短期內最大的動作？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-open-weights-gap">
+    <div class="article-meta">
+      <span class="article-source">Epoch AI</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>開源追前沿的差距在拉大，唯獨最賺錢的寫程式最先被追上</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Epoch AI（追蹤 AI 發展趨勢的研究機構）12-22 發表分析：40B 參數（模型內部的數值，30B 即 300 億個）以下、一台高階筆電跑得動的開放權重模型（參數公開、任何人可下載到自己機器上跑的模型），平均晚 11.2 個月追上前沿模型。但落後幅度從 2024 年 1 月的 6.3 個月，擴大到 2026 年 12 月的 16.2 個月。原因是前沿模型每年進步 17.2 分，小模型只有約 13.5 分。分項差異很大，寫程式測驗只落後 5.0 至 6.4 個月，不能查外部資料的事實問答 SimpleQA 落後 28.5 個月。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">估前沿實驗室的護城河該錨定 16.2 個月而不是 11.2，「開源會讓模型商品化」的論點在綜合能力上正在變弱。但這個錨不能套到寫程式，那一項只落後 5 到 6.4 個月。Anthropic、OpenAI 的整體護城河在加寬，最賺錢的寫程式業務卻是最先被追上的那一塊。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>寫程式只落後 5 個月，Cognition $780 億估值隱含的前沿優勢窗口比一個產品迭代週期還短。誰的錢在替這個假設買單？</li>
+        <li>如果用開放模型做垂直領域的本地部署產品，事實記憶落後 28.5 個月代表你得自己補 RAG（讓模型先查外部資料再回答）。這個整合成本，會不會才是真正的護城河？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="ai-amazon-instinct">
+    <div class="article-meta">
+      <span class="article-source">CNBC、TLDR AI</span>
+      <span class="article-tag ai">AI</span>
+    </div>
+    <h3>Amazon 挑一家沒籌碼的新創，替 OpenAI 寫好了談判底線</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Amazon 12-21 與 AI 新創 Instinct 合作，透過 MCP（Model Context Protocol，讓 AI 模型用統一格式連接外部服務的開放協定）把 Alexa for Shopping 的商品推薦送進 Instinct 的 app。Instinct 去年成立，執行長 Noah Shinn 24 歲。這是 Amazon 第一次讓外部 agent 取用自家購物功能。Instinct 不能代使用者下單，使用者要點回 Amazon 結帳，頁面可能帶 Amazon 的廣告。Amazon 先前封鎖了數十個外部 agent，包括 Meta 的 Muse 與 OpenAI 的 ChatGPT，並在 2025 年 11 月控告 Perplexity。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">「只給推薦、不給結帳、頁面帶廣告」這份條件，會成為 Meta 或 OpenAI 日後上門談判的起點。Amazon 用最小的讓步換到「我們有開放」的說法，正好拿來回應反壟斷壓力。OpenAI 的談判起點被壓低了，已經開放結帳的 Walmart 反而可能吸走想代客下單的 agent 流量。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Instinct 說 20% 的使用者會找它購物，但最後都得點回 Amazon 結帳、還會看到 Amazon 的廣告。這 20% 裡真正買下去的有多少，還是只是問一下？</li>
+        <li>一旦 ChatGPT 拿到同等接口而且能代下單，Instinct 這種導流中介在 Amazon 生態裡還剩什麼不可替代的東西？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- Web3 · Crypto -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">Web3 &middot; Crypto</span>
+    <span class="section-rule"></span>
+    <span class="section-count">4 篇</span>
+  </div>
+
+  <article class="article" id="web3-bitcoin-quantum-flaw">
+    <div class="article-meta">
+      <span class="article-source">The Block、CoinDesk、TLDR Crypto</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Claude 找到的比特幣抗量子漏洞不是小修，市場卻用上漲慶祝</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Anthropic 12-22 公開一個由 Claude 撰寫、超過 200 則條目的密碼學與數學筆記資料庫。其中一份 17 章的筆記檢視 10 名比特幣開發者 12-07 提出的抗量子（量子電腦也難以破解的密碼學）升級方案，找出兩個缺陷。第一，錢包可以形式上合規，卻沒有真正可用的備援，而且鏈上很難看出差別。第二，有一項設計讓最壞情況下單核心驗證一個區塊從約 3 秒拉長到 33 秒。改用備援簽章（用私鑰證明交易經過授權的數學證明）時，一個區塊從約 4,700 筆付款降到 300 筆出頭。另一份筆記稱 Zcash（主打交易隱私的加密貨幣）是「可能是有史以來部署過最精密的密碼學」。ZEC 當天從約 $600 漲到最高 $750，比特幣從 $45,500 升破 $48,000。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">第一個缺陷意味著節點分不出「備援可用」和「不可用」，修補只能改共識規則讓不可用的備援直接不合法，或靠錢包端的鏈下證明。前者需要再一次軟分叉（向下相容的協議升級）的全網協調。對 Antoine Poinsot 等 10 名提案人來說，這是要重寫部分規格的問題，「有人檢查而且問題好修」這個樂觀解讀站不住。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>ZEC 一天漲 25%，推動它的是一份 AI 寫的「粗略筆記」，不是同行評審論文。誰在拿 Anthropic 的品牌當交易訊號，誰在趁機出貨？</li>
+        <li>筆記只提比特幣和 Zcash。如果你是 Solana 或其他 L1 的團隊，現在該擔心 Anthropic 下一份筆記點名你的協議嗎？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-circle-variational">
+    <div class="article-meta">
+      <span class="article-source">CoinDesk、The Block</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Circle 花 $3 億，從 Hyperliquid 的供應商變成它的對手</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Circle 是穩定幣 USDC（與美元 1 比 1 掛鉤的加密貨幣）的發行商，12-22 承諾投入 $3 億與衍生品（價值跟著標的資產變動的合約）交易平台 Variational 結盟。結構分兩塊：$1 億現金投資 Variational 的 B 輪，$2 億投入合資公司 Vela Cayman LLC 建機構交易平台，這 $2 億可用 Circle 股票支付。Variational 的 Omni 自 2025 年初處理超過 $5,500 億交易，傳統資產占過半，將搬到 Circle 自己的鏈 Arc，預計帶來 $2 億以上 USDC 存款。Variational 11 月才以 $15 億估值募資。去中心化平台今年占全球加密衍生品交易量 13%，去年不到 5%。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">Jeremy Allaire 買的是 Arc 的第一個大型主力應用，加上一條不靠準備金利息（發行商把用戶美元拿去買短期美債賺的錢）的手續費收入，而 $2 億可用股票付，成本主要由 Circle 股東的稀釋承擔。贏家是 Variational，估值 $15 億一個月內就拿到上游戰略資金。輸家是 Hyperliquid，Circle 從此不只是它的穩定幣供應商，而是直接對手。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>Variational 過半交易量是股票和原油這類傳統資產。CFTC 一旦收緊股票永續合約，這個 $15 億估值的基礎還剩多少？</li>
+        <li>Omni 搬到 Arc 後，跨鏈流動性一碎片化，做市商的對沖成本會不會高到吃掉 Circle 想賺的手續費？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-bitmax-exit">
+    <div class="article-meta">
+      <span class="article-source">CoinDesk</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Bitmax 清倉比特幣是投降訊號，不是賣壓</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Bitmax 是韓國 Kosdaq（科技與中小型股交易所）上市公司中持有最多比特幣的一家，宣布 12-21 至 12-31 分批賣出全部 551.5 顆比特幣，換成約 2,577 萬顆 USDT（Tether 發行的美元穩定幣）。處分金額 349.6 億韓元，占合併資產 32.62%。同一份公告還有一筆 460 億韓元、會讓公司易主的增資。股價當天漲停 29.98% 至 1,214 韓元。GameStop 已出清所有比特幣，礦商 Ionic Digital 12-07 也賣掉剩下的 2,991 顆。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">551.5 顆約 $2,580 萬，分 10 天每天約 $260 萬，對全球比特幣現貨流動性只是雜訊，換成 USDT 也暗示走的是全球交易所或場外交易，不碰韓元掛單簿。真正的訊號是又一家 2025 年的跟風者認輸。要看賣壓，上週現貨 ETF 淨流出約 $9 億，量級大了三十多倍。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>GameStop 賣在約 $85,200、Ionic 約 $58,500、Bitmax 約 $46,700，跟風者的退出曲線已經畫出來了。Strategy 還沒賣，它的可轉債該怎麼重新定價？</li>
+        <li>還有多少家小型比特幣儲備公司帳上浮虧卻還沒公告出場？這波清倉見底了沒？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="web3-kalshi-cftc">
+    <div class="article-meta">
+      <span class="article-source">CoinDesk、The Block</span>
+      <span class="article-tag web3">Web3</span>
+    </div>
+    <h3>Kalshi 想靠拖延堆出既成事實，但 CFTC 的新規則撐不起這個賭注</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">CFTC（美國商品期貨交易委員會，聯邦層級的衍生品監理機關）12-22 控告加州，要求撤回加州 12-02 對預測市場（讓人對事件結果下注、價格反映機率的平台）Kalshi 的訴訟。加州主張 Kalshi 的運動賽事合約是無照賭博。CFTC 主張事件合約屬於聯邦專屬管轄的交換合約（swap，受聯邦法規管轄的一類衍生品）。加州是第 13 個面對 CFTC 法律行動的州。第三巡迴上訴法院判 Kalshi 勝，其他法院則有支持州政府的判決。Kalshi 請最高法院暫不受理，理由是 CFTC 12-04 才定案相關規則。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">Kalshi 的盤算很清楚，第三巡迴已判它勝，CFTC 又一州一州替它出庭，拖越久業務越像既成事實。弱點在 2024 年的 Loper Bright 案：法院從此不必尊重主管機關對法條的解釋，CFTC 12-04 定案的規則撐不起 Kalshi 期待的分量。等待的價值，比 Kalshi 算的低。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>CFTC 已經替 Kalshi 告到第 13 個州。Kalshi 的估值裡，有多少是在定價「CFTC 會一直幫我打官司」？</li>
+        <li>如果要做預測市場的競品，最難複製的是和 CFTC 的關係，還是各州的合規執照？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<!-- VC · 投資動態 -->
+<section class="section-block">
+  <div class="section-header">
+    <span class="section-label">VC &middot; 投資動態</span>
+    <span class="section-rule"></span>
+    <span class="section-count">4 篇</span>
+  </div>
+
+  <article class="article" id="vc-funding-2026">
+    <div class="article-meta">
+      <span class="article-source">Fortune（引 Tracxn）</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>2026 募資年增 89% 不是 Anthropic 一家撐起來的，萎縮的是輪數</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">新創資料公司 Tracxn 統計，2026 年科技業募資總額 $5,351 億、年增 89%，募資輪數 6,067 輪、年減 18%。單輪金額特別大的 mega round 有 516 輪、年增 24%，新獨角獸（估值 $10 億以上的未上市公司）155 家、年增 48%。Fortune 稱總額被 Anthropic 兩輪大型募資「嚴重拉高」，但沒有寫出金額。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">由年增率反推去年基數約 $2,831 億，就算 Anthropic 兩輪合計高達 $1,000 億，其餘仍年增約 54%，要讓年增率歸零得兩輪合計約 $2,520 億。「拿掉 Anthropic 就沒成長」不成立。真正萎縮的是輪數，不是金額。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>155 家新獨角獸的估值是 516 輪 mega round 互相定價出來的。如果二級市場折價超過三成，有多少家撐不過下一輪？</li>
+        <li>平均每輪從約 $3,800 萬跳到 $8,800 萬，拿到錢的那些公司，真實營收成長跟得上估值膨脹嗎？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="vc-tunguz-saas">
+    <div class="article-meta">
+      <span class="article-source">Tomasz Tunguz 部落格、TLDR Founders</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>Tunguz 的 SaaS 回升論，前提是模型公司願意零利潤賣防禦</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">Theory Ventures 創投合夥人 Tomasz Tunguz 12-21 發文〈Security Saves SaaS?〉。他追蹤的 80 家上市軟體與 AI 公司中，8 家資安廠商 2026 年市值合計增加 $4,670 億（+115.8%），應用軟體公司合計減少 $3,920 億（約 35.7%）。他引用 Goldman Sachs 報告：一家大型金融機構的 AI 資安預算年增 10 倍，占其 AI 總支出 50%，多數是模型 token 費用（按處理的文字量計費）。Tunguz 據此推論，自建 AI 的資安成本會把企業推回 SaaS（按月或按年訂閱的雲端套裝軟體），應用軟體可能在 2027 年回升。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">這筆資安支出目前流進 Anthropic 與 OpenAI，不是 SaaS 廠商。Tunguz 的回升論其實建立在 Nadella 的主張成真之上，也就是防禦用 AI 以運算成本定價，否則 SaaS 廠商只是把高價 token 轉嫁給客戶。到現在為止，沒有任何一家模型實驗室答應過「防禦零利潤」。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>如果企業真的因為資安成本回頭買 SaaS，那些主打「幫企業自建 AI 應用」的平台，是不是在賣一個客戶遲早會放棄的東西？</li>
+        <li>Tunguz 手上有一堆軟體持股，「應用軟體 2027 年回升」這個論點背後，有沒有他沒說出口的退出壓力？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="vc-earendil-pi">
+    <div class="article-meta">
+      <span class="article-source">TechCrunch、TLDR AI</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>Earendil 不怕 Anthropic 漲價，因為它隨時能換開放模型</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">維也納新創 Earendil 是開源 agent 框架 Pi 的開發者（harness，包在模型外面、負責讀檔案、跑指令、管理多步驟任務的程式），12-21 宣布 $2,500 萬種子輪，由 USV、Accel、Balderton 領投。執行長稱 Pi Durable 每週下載 240 萬次，Microsoft、Salesforce、Nvidia、Adobe 已整合 Pi。TechCrunch 引述一篇 arXiv 論文：同模型同任務下，Anthropic 自家框架 Claude Code 的花費是 Pi 的兩倍，成功率沒有顯著差異。Earendil 的收入來自付費推論服務 Radius，共同領投的 Fred Wilson 承認「還不清楚」模型是否在自家框架裡表現更好。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">Radius 的防線是不綁定模型：DeepSeek 已經在 Pi 上開發產品，而 Epoch 的數據顯示開放模型寫程式只落後前沿 5 至 6 個月。Anthropic 若對第三方框架加價，Radius 可以把流量導向開放模型，代價是約半年的能力差距。Anthropic 能吃掉的，只有堅持非用 Claude 不可的那部分客戶。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>唯一的量化證據是一篇說 Pi 比 Claude Code 便宜一半的論文，Fred Wilson 自己也不確定模型公司會不會收回框架層。這 $2,500 萬定價的是已驗證的護城河，還是一個未解的假設？</li>
+        <li>Pi 每週 240 萬次下載裡，有多少是 CI 流程的自動拉取？Earendil 內部看的到底是週活專案數還是下載數？</li>
+      </ol>
+    </div>
+  </article>
+
+  <article class="article" id="vc-posthog-ai-channel">
+    <div class="article-meta">
+      <span class="article-source">PostHog 電子報、TLDR Founders</span>
+      <span class="article-tag vc">VC</span>
+    </div>
+    <h3>AI 通路灌水的是註冊數，不是用量計費公司的 ARR</h3>
+    <div class="context-label">事實背景</div>
+    <p class="factual-context">開源產品分析工具公司 PostHog 12-21 公布自家數據。依註冊來源分，兩週內真的開始送資料（activation，啟用）的組織比例是：經 Cursor 30%、經 Claude Code 14%、經 ChatGPT 9%，從官網註冊 65%。同期來自 LLM 的導流（從其他工具點進來的流量）23 個月成長 41 倍。資料庫公司 Neon 則稱，到 2025 年年中超過 80% 的資料庫由 agent 建立。</p>
+    <div class="insight">
+      <div class="insight-label">So What?</div>
+      <p class="insight-text">像 PostHog 這種按用量計費的公司，沒送資料就沒有用量，也就沒有營收，幽靈帳號灌不進 ARR（年度經常性收入）。被灌水的是註冊數和漏斗轉換率。真正該警覺的是按席位或帳號報成長的新創，以及拿「LLM 導流 41 倍」當 pitch 主軸的公司。</p>
+    </div>
+    <div class="thought">
+      <div class="thought-label">值得追問</div>
+      <ol>
+        <li>LLM 導流 23 個月成長 41 倍，啟用率卻只有官網的五分之一。哪家拿「AI 通路帶來的註冊成長」做 pitch 的新創，敢同時揭露啟用率？</li>
+        <li>算上維護 connector 和目錄上架的成本，PostHog 從 agent 通路拿到一個真正啟用的客戶，會不會比直接投 Google Ads 還貴？</li>
+      </ol>
+    </div>
+  </article>
+</section>
+
+<footer class="footer">
+  <span class="footer-brand">Your Daily Dose of News</span>
+  <span class="footer-date">2026-12-23</span>
+</footer>
+
+<!-- Note: podcast player HTML is injected post-render by src/publish/web.py.
+     Do NOT include player markup here — it would leak into archive pages
+     where no podcast.mp3 exists for that date. -->
+
+<script>
+  const bar = document.getElementById('progress-bar');
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    btn.classList.toggle('visible', window.scrollY > 300);
+  }, { passive: true });
+  // Note: podcast player JS is injected post-render by src/publish/web.py
+  // for the date being published. Do NOT add it here.
+</script>
+</body>
+</html>
